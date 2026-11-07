@@ -23,7 +23,7 @@ from cnc_clarity.models import FaultHistory, ForecastModel, Machine
 from cnc_clarity.models.enums import ControllerBrand
 
 
-def _period_expr(granularity: str):  # type: ignore[no-untyped-def]
+def _period_expr(granularity: str) -> Any:
     unit = "week" if granularity == "weekly" else "month"
     return func.date_trunc(unit, func.timezone("UTC", FaultHistory.diagnosed_at))
 
@@ -85,7 +85,7 @@ def train_one(db: Session, scope: str, scope_value: str | None, granularity: str
               "excludes_current_incomplete_period": True}
     record = ForecastModel(scope=scope, scope_value=scope_value, granularity=granularity, status=result["status"],
                            model_type=result.get("model_type"), seasonal=bool(result.get("seasonal")),
-                           training_data_hash=data_hash, observations=int(result.get("observations", 0)),
+                           training_data_hash=data_hash, observations=int(str(result.get("observations", 0))),
                            metrics=result.get("metrics", {}), config=config, includes_synthetic=synth,
                            message=result.get("label") or result.get("message"), triggered_by=triggered_by)
     db.add(record)
@@ -133,7 +133,8 @@ def load_artefact(model: ForecastModel) -> dict[str, Any] | None:
     path = (get_settings().forecast_models_dir / model.artefact_path).resolve()
     if not path.is_relative_to(get_settings().forecast_models_dir.resolve()) or not path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
+    data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return data
 
 
 def forecast_view(db: Session, scope: str, scope_value: str | None, granularity: str,

@@ -249,7 +249,8 @@ def run_job(db: Session, job_id: uuid.UUID, force: bool = True) -> dict[str, Any
     if job.manual_id is None:
         reports = ingest_all(db, force=False, triggered_by=job.triggered_by)
         job = db.get(IngestionJob, job_id)
-        assert job is not None
+        if job is None:
+            return {"error": "job disappeared"}
         job.status = JobStatus.failed if any(r.status == "failed" for r in reports) else JobStatus.succeeded
         job.started_at = job.started_at or now()
         job.completed_at = now()

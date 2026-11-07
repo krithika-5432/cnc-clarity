@@ -165,7 +165,8 @@ def _parse_mitsubishi(pages: list[PageText]) -> tuple[list[Chunk], set[int]]:
         e = starts[n + 1] if n + 1 < len(starts) else len(lines)
         block = _bounded(lines, s, e)
         m = _MITSU_ENTRY.match(block[0].text)
-        assert m
+        if m is None:  # pragma: no cover - starts were selected by this regex
+            continue
         prefix, rest = m.group(1), m.group(2)
         title, sub, extra = rest, None, None
         sm = _MITSU_SUBCODE.match(rest)
@@ -180,7 +181,7 @@ def _parse_mitsubishi(pages: list[PageText]) -> tuple[list[Chunk], set[int]]:
             pm = _SECTION_PREFIXES.search(section or "")
             if pm:
                 display = f"{pm.group(1)} {prefix}"
-                codes += [norm_code(p + prefix) for p in pm.group(1).split("/")]
+                codes += [norm_code(display)] + [norm_code(p + prefix) for p in pm.group(1).split("/")]
         else:
             display = " ".join(x for x in (prefix, sub, extra) if x)
             codes.append(norm_code(display))

@@ -50,6 +50,8 @@ class Settings(BaseSettings):
     llm_temperature: float = Field(default=0.1, ge=0.0, le=0.1)
 
     embedding_model: str = "BAAI/bge-small-en-v1.5"
+    # Pinned Hugging Face revision of the embedding model (supply-chain safety; change with the model).
+    embedding_model_revision: str = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
     embedding_query_instruction: str = "Represent this sentence for searching relevant passages: "
     embedding_device: str = "cpu"
     hf_home: str | None = None

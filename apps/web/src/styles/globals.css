@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/*
+ * CNC Clarity design tokens (Section 5). Dark industrial palette by default; a light theme is
+ * available from Settings > Preferences. Orange is reserved for primary actions, focus and selection.
+ */
+@theme {
+  --color-bg: var(--cc-bg);
+  --color-surface: var(--cc-surface);
+  --color-raised: var(--cc-raised);
+  --color-fg: var(--cc-fg);
+  --color-muted: var(--cc-muted);
+  --color-line: var(--cc-line);
+  --color-accent: #e9511a;
+  --color-accent-hover: #fa6530;
+  --color-critical: #f04438;
+  --color-high: #f79009;
+  --color-medium: #eab308;
+  --color-low: #12b76a;
+
+  --font-sans: "Aspekta", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-control: 4px;
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --cc-bg: #1f1d1e;
+  --cc-surface: #262324;
+  --cc-raised: #2e2a2b;
+  --cc-fg: #f5f3f2;
+  --cc-muted: #acacac;
+  --cc-line: rgba(255, 255, 255, 0.14);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --cc-bg: #f6f5f4;
+  --cc-surface: #ffffff;
+  --cc-raised: #efedeb;
+  --cc-fg: #1f1d1e;
+  --cc-muted: #5c5a59;
+  --cc-line: rgba(0, 0, 0, 0.14);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    --cc-bg: #f6f5f4;
+    --cc-surface: #ffffff;
+    --cc-raised: #efedeb;
+    --cc-fg: #1f1d1e;
+    --cc-muted: #5c5a59;
+    --cc-line: rgba(0, 0, 0, 0.14);
+    color-scheme: light;
+  }
+}
+
+html,
+body {
+  background: var(--cc-bg);
+  color: var(--cc-fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #e9511a;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(233, 81, 26, 0.35);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.marquee-track {
+  animation: cc-marquee 40s linear infinite;
+}
+
+@keyframes cc-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}

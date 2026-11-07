@@ -6,6 +6,7 @@ Redis as unavailable so the degraded state is visible. See docs/adr/0006-rate-li
 
 from __future__ import annotations
 
+import contextlib
 import threading
 import time
 
@@ -53,7 +54,7 @@ def peek(key: str) -> int:
     if client is not None:
         try:
             value = client.get(key)
-            return int(value) if value else 0
+            return int(str(value)) if value else 0
         except redis.RedisError:
             pass
     with _lock:
@@ -64,10 +65,8 @@ def peek(key: str) -> int:
 def clear(key: str) -> None:
     client = get_redis()
     if client is not None:
-        try:
+        with contextlib.suppress(redis.RedisError):
             client.delete(key)
-        except redis.RedisError:
-            pass
     with _lock:
         _memory.pop(key, None)
 

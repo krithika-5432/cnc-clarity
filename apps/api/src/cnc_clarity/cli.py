@@ -83,10 +83,9 @@ def cmd_create_admin(args: argparse.Namespace) -> int:
     email = (args.email or input("Admin email: ")).strip().lower()
     name = (args.name or input("Full name: ")).strip()
     password = (args.password_stdin and sys.stdin.readline().rstrip("\n")) or getpass.getpass("Password (min 12): ")
-    if not args.password_stdin:
-        if getpass.getpass("Confirm password: ") != password:
-            print("Passwords do not match.")
-            return 1
+    if not args.password_stdin and getpass.getpass("Confirm password: ") != password:
+        print("Passwords do not match.")
+        return 1
     problems = password_problems(password)
     if problems:
         print(" ".join(problems))

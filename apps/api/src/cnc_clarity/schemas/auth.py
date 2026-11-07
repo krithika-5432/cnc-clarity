@@ -4,9 +4,8 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import EmailStr, Field, field_validator
-
 import email_validator
+from pydantic import EmailStr, Field, field_validator
 
 from cnc_clarity.auth.passwords import password_problems
 from cnc_clarity.config import get_settings

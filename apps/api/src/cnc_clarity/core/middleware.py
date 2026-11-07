@@ -29,7 +29,11 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         h.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         h.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
         h.setdefault("Cross-Origin-Opener-Policy", "same-origin")
-        if not request.url.path.startswith(("/api/docs", "/api/openapi")):
+        is_pdf = request.url.path.startswith("/api/v1/manuals/") and request.url.path.endswith("/file")
+        if is_pdf:
+            # Browsers' built-in PDF viewers need object/plugin rendering; still forbid framing.
+            h.setdefault("Content-Security-Policy", "frame-ancestors 'none'")
+        elif not request.url.path.startswith(("/api/docs", "/api/openapi")):
             h.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
         if get_settings().is_production:
             h.setdefault("Strict-Transport-Security", "max-age=63072000; includeSubDomains")
