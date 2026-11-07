@@ -20,3 +20,16 @@ for (const width of WIDTHS) {
     await page.screenshot({ path: `test-results/landing-${width}.png` });
   });
 }
+
+test("Watch Demo opens the walkthrough video and X closes it", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Open Console" })).toHaveCount(0);
+  await expect(page.getByText("Apache-2.0")).toHaveCount(0);
+  await page.getByRole("button", { name: "Watch Demo" }).first().click();
+  const dialog = page.getByRole("dialog", { name: "CNC Clarity walkthrough" });
+  await expect(dialog).toBeVisible();
+  const video = dialog.locator("video");
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => Math.round(v.duration))).toBe(60);
+  await dialog.getByRole("button", { name: "Close video" }).click();
+  await expect(dialog).toHaveCount(0);
+});

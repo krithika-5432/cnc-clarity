@@ -3,6 +3,8 @@ import Link from "next/link";
 import fs from "node:fs";
 import path from "node:path";
 
+import { WatchDemo } from "./watch-demo";
+
 // The hero expects a licensed photograph of a CNC machine cutting metal at
 // public/images/hero/hero-desktop.avif (and hero-mobile.avif). Until one is supplied, a neutral dark
 // placeholder is shown (A13). Asset provenance is tracked in docs/ASSETS.md.
@@ -39,7 +41,7 @@ export function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/register" className="inline-flex h-12 items-center rounded-[4px] bg-accent px-6 font-medium text-white transition-colors duration-150 hover:bg-accent-hover">Get Started</Link>
-          <Link href="/home" className="inline-flex h-12 items-center rounded-[4px] border border-white/25 px-6 font-medium transition-colors duration-150 hover:bg-white/10">Open Console</Link>
+          <WatchDemo className="inline-flex h-12 items-center rounded-[4px] border border-white/25 px-6 font-medium transition-colors duration-150 hover:bg-white/10" />
         </div>
       </div>
     </section>

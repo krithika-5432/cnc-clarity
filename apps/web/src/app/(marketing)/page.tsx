@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { Hero } from "./hero";
+import { WatchDemo } from "./watch-demo";
 
 const STEPS = [
   { n: "01", title: "Select the controller", body: "Choose the machine or the controller manufacturer and series. Retrieval is locked to that manufacturer before anything is ranked." },
@@ -158,7 +159,7 @@ export default function LandingPage() {
         <h2 className="mx-auto max-w-3xl text-3xl font-medium md:text-5xl">Bring manuals, history and maintenance trends into one console.</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/register" className="inline-flex h-12 items-center rounded-[4px] bg-accent px-6 font-medium text-white hover:bg-accent-hover">Get Started</Link>
-          <Link href="/home" className="inline-flex h-12 items-center rounded-[4px] border border-line px-6 font-medium hover:bg-raised">Open Console</Link>
+          <WatchDemo className="inline-flex h-12 items-center rounded-[4px] border border-line px-6 font-medium hover:bg-raised" />
         </div>
       </section>
     </>
