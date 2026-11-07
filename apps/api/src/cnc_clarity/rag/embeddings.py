@@ -61,7 +61,7 @@ def _local_model_dir(name: str) -> Path:
         from huggingface_hub import snapshot_download
 
         target.mkdir(parents=True, exist_ok=True)
-        snapshot_download(repo_id=name, local_dir=str(target),
+        snapshot_download(repo_id=name, local_dir=str(target), revision=s.embedding_model_revision,
                           allow_patterns=["*.json", "*.txt", "*.safetensors", "1_Pooling/*", "*.model"])
     return target
 
@@ -107,7 +107,8 @@ def embed_query(text: str) -> list[float]:
     model = get_model()
     prefix = get_settings().embedding_query_instruction
     vec = model.encode([prefix + text], normalize_embeddings=True, show_progress_bar=False)[0]
-    return vec.tolist()  # type: ignore[no-any-return]
+    out: list[float] = vec.tolist()
+    return out
 
 
 def set_test_model(model: Any, name: str) -> None:

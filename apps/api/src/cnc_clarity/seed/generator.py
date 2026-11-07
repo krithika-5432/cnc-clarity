@@ -136,7 +136,7 @@ def month_starts(end_exclusive: date, months: int) -> list[date]:
     return sorted(out)
 
 
-def generate(out_dir: Path, today: date | None = None) -> dict[str, int]:
+def generate(out_dir: Path, today: date | None = None) -> dict[str, int | str]:
     rng = np.random.default_rng(SEED)
     today = today or datetime.now(UTC).date()
     end = date(today.year, today.month, 1)
@@ -152,7 +152,7 @@ def generate(out_dir: Path, today: date | None = None) -> dict[str, int]:
             hours = int((today - date.fromisoformat(inst)).days * 24 * 0.45)
             w.writerow([code, name, mtype, builder, brand, model, series, loc, inst, "active", hours, "true"])
 
-    rows = []
+    rows: list[dict[str, object]] = []
     for idx, (mcode, _n, _t, _b, brand, _cm, _s, _l, inst) in enumerate(MACHINES):
         profiles = ALARMS[brand]
         chronic = {profiles[idx % len(profiles)].code, profiles[(idx * 3 + 1) % len(profiles)].code}
@@ -176,7 +176,7 @@ def generate(out_dir: Path, today: date | None = None) -> dict[str, int]:
                     sev = str(rng.choice(SEVERITIES, p=np.array(p.severity_weights) / sum(p.severity_weights)))
                     downtime = int(max(5, rng.lognormal(math.log(DOWNTIME_MEDIAN[sev]), 0.6)))
                     age_days = (today - diag.date()).days
-                    if age_days <= 14 and rng.random() < 0.45:
+                    if age_days <= 21 and rng.random() < 0.5:
                         status = str(rng.choice(["open", "in_progress"], p=[0.6, 0.4]))
                     elif rng.random() < 0.04:
                         status = "not_resolved"
@@ -203,11 +203,11 @@ def generate(out_dir: Path, today: date | None = None) -> dict[str, int]:
                         "cost_impact": round(downtime * float(rng.uniform(1.5, 4.0)), 2),
                         "is_synthetic": "true",
                     })
-    rows.sort(key=lambda r: r["diagnosed_at"])
+    rows.sort(key=lambda r: str(r["diagnosed_at"]))
     with (out_dir / "fault_history.csv").open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
+        dw = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        dw.writeheader()
+        dw.writerows(rows)
     if len(rows) < TARGET_MIN_ROWS:
         raise RuntimeError(f"Generator produced {len(rows)} rows; expected at least {TARGET_MIN_ROWS}.")
     return {"machines": len(MACHINES), "fault_records": len(rows), "months": MONTHS,

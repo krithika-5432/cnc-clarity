@@ -78,6 +78,7 @@ class RetrievalResult:
     code_requested: str | None
 
 
+# SQL below is assembled only from the constant fragments _SELECT and _FILTER; every value is a bound parameter.
 _SELECT = """
     c.id, c.manual_id, m.document_name, c.controller_brand, c.series, c.page_number, c.page_end, c.section,
     c.alarm_code, c.alarm_title, c.chunk_kind, c.chunk_text
@@ -146,7 +147,7 @@ def retrieve(db: Session, *, brand: ControllerBrand, query: str, series: str | N
             FROM manual_chunks c JOIN manuals m ON m.id = c.manual_id
             WHERE {_FILTER} AND :code = ANY(c.alarm_codes_norm)
             ORDER BY primary_match DESC, c.chunk_kind, c.page_number, c.chunk_index
-            LIMIT :n""", {**params, "code": code_norm})
+            LIMIT :n""", {**params, "code": code_norm})  # nosec B608
         lists["exact"] = [(r, 1.0 if r.primary_match else 0.5) for r in rows]
 
     tsq = _ts_query(f"{code or ''} {query}")
@@ -155,7 +156,7 @@ def retrieve(db: Session, *, brand: ControllerBrand, query: str, series: str | N
             SELECT {_SELECT}, ts_rank_cd(c.tsv, to_tsquery('english', :tsq)) AS rank
             FROM manual_chunks c JOIN manuals m ON m.id = c.manual_id
             WHERE {_FILTER} AND c.tsv @@ to_tsquery('english', :tsq)
-            ORDER BY rank DESC LIMIT :n""", {**params, "tsq": tsq})
+            ORDER BY rank DESC LIMIT :n""", {**params, "tsq": tsq})  # nosec B608
         lists["fulltext"] = [(r, float(r.rank)) for r in rows]
 
     qvec = embeddings.embed_query(query if not code else f"Alarm {code} {query}")
@@ -163,7 +164,7 @@ def retrieve(db: Session, *, brand: ControllerBrand, query: str, series: str | N
         SELECT {_SELECT}, 1 - (c.embedding <=> CAST(:qvec AS vector)) AS sim
         FROM manual_chunks c JOIN manuals m ON m.id = c.manual_id
         WHERE {_FILTER} AND c.embedding IS NOT NULL
-        ORDER BY c.embedding <=> CAST(:qvec AS vector) LIMIT :n""", {**params, "qvec": str(qvec)})
+        ORDER BY c.embedding <=> CAST(:qvec AS vector) LIMIT :n""", {**params, "qvec": str(qvec)})  # nosec B608
     lists["vector"] = [(r, float(r.sim)) for r in rows]
 
     fused: dict[uuid.UUID, RetrievedChunk] = {}

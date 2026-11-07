@@ -162,9 +162,9 @@ def search(q: str = Query(min_length=1, max_length=60), db: Session = Depends(ge
                         .join(Machine, Machine.id == FaultHistory.machine_id)
                         .where(FaultHistory.alarm_code.ilike(like))
                         .group_by(FaultHistory.alarm_code, Machine.controller_brand).limit(6)).all()
-    incidents = []
+    incidents: list[FaultHistory] = []
     if q.isdigit():
-        incidents = db.scalars(select(FaultHistory).where(FaultHistory.incident_number == int(q)).limit(3)).unique().all()
+        incidents = list(db.scalars(select(FaultHistory).where(FaultHistory.incident_number == int(q)).limit(3)).unique().all())
     return {
         "machines": [{"id": str(m.id), "machine_code": m.machine_code, "machine_name": m.machine_name,
                       "controller_brand": m.controller_brand.value} for m in machines],

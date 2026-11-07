@@ -93,7 +93,7 @@ def extract(path: Path, progress: object = None) -> ExtractedDocument:
     doc = pymupdf.open(path)
     try:
         raw_pages: list[list[str]] = []
-        for page in doc:
+        for page in (doc[i] for i in range(doc.page_count)):
             text = page.get_text("text")
             raw_pages.append([ln.rstrip() for ln in text.replace("\r", "").split("\n")])
         sections = _toc_sections(doc)

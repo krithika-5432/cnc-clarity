@@ -84,7 +84,9 @@ def analyze(db: Session, user: User, *, controller_brand: ControllerBrand, alarm
                          f"stated in the evidence.",
                     context={"Controller manufacturer": controller_brand.value, "Alarm code": alarm_code,
                              "Operator description (untrusted)": (description or "")[:500] or None},
-                    chunks=result.chunks)
+                    # Only the passages that match the requested code exactly are given to the model, so
+                    # neighbouring alarms in the same table or section cannot leak into the answer.
+                    chunks=[c for c in result.chunks if c.exact] or result.chunks)
             except LLMUnavailable as exc:
                 status, message = "llm_unavailable", LLM_UNAVAILABLE
                 llm_output = {"error": str(exc)}

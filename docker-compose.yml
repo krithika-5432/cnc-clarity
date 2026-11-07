@@ -1,0 +1,121 @@
+# CNC Clarity local / single-host deployment.
+# Web and API share one origin through Caddy (A4). The database and Redis are internal only.
+#   cp .env.example .env   (set passwords and JWT_SECRET)
+#   docker compose up -d --build
+#   docker compose exec api cnc-clarity migrate && docker compose exec api cnc-clarity seed
+#   docker compose exec ollama ollama pull qwen2.5:7b-instruct
+#   docker compose exec api cnc-clarity ingest
+name: cnc-clarity
+
+x-api-env: &api-env
+  APP_ENV: ${APP_ENV:-development}
+  DATABASE_URL: postgresql+psycopg://cnc_app:${DB_APP_PASSWORD:?set DB_APP_PASSWORD}@db:5432/cnc_clarity
+  MIGRATION_DATABASE_URL: postgresql+psycopg://cnc_owner:${DB_OWNER_PASSWORD:?set DB_OWNER_PASSWORD}@db:5432/cnc_clarity
+  REDIS_URL: redis://redis:6379/0
+  JWT_SECRET: ${JWT_SECRET:-}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:8080}
+  API_BASE_URL: ${WEB_ORIGIN:-http://localhost:8080}
+  LLM_PROVIDER: ollama
+  LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434}
+  LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b-instruct}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+  HF_HOME: /models
+  MANUALS_DIR: /data/manuals
+  FORECAST_MODELS_DIR: /srv/models/forecasting
+  SMTP_BACKEND: smtp
+  SMTP_HOST: mailpit
+  SMTP_PORT: "1025"
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+      DB_READONLY_PASSWORD: ${DB_READONLY_PASSWORD:?set DB_READONLY_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init-roles.sql:/sql/init-roles.sql:ro
+      - ./infra/postgres/docker-init.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 20
+    networks: [internal]
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+    networks: [internal]
+
+  ollama:
+    image: ollama/ollama:0.12.6
+    volumes:
+      - ollama:/root/.ollama
+    networks: [internal]
+    # For NVIDIA GPUs uncomment:
+    # deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [internal]
+
+  api:
+    build: { context: ., dockerfile: infra/docker/api.Dockerfile }
+    environment: *api-env
+    volumes:
+      - ./data/manuals:/data/manuals
+      - ./data/seed:/data/seed:ro
+      - ./data/eval:/data/eval
+      - forecast-models:/srv/models/forecasting
+      - hf-models:/models
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [internal]
+
+  worker:
+    build: { context: ., dockerfile: infra/docker/api.Dockerfile }
+    command: ["arq", "cnc_clarity.workers.arq_worker.WorkerSettings"]
+    environment: *api-env
+    volumes:
+      - ./data/manuals:/data/manuals
+      - forecast-models:/srv/models/forecasting
+      - hf-models:/models
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [internal]
+
+  web:
+    build: { context: ., dockerfile: infra/docker/web.Dockerfile }
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:8080}
+    depends_on: [api]
+    networks: [internal]
+
+  caddy:
+    image: caddy:2.10-alpine
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [web, api]
+    networks: [internal]
+
+volumes:
+  pgdata:
+  ollama:
+  hf-models:
+  forecast-models:
+  caddy-data:
+
+networks:
+  internal:

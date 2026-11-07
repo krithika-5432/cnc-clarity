@@ -1,0 +1,1167 @@
+{
+  "by_brand": {
+    "FANUC": {
+      "n": 21,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citation_page_correct": 1.0,
+      "refusal_correct": "7/7"
+    },
+    "Siemens": {
+      "n": 22,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "citation_page_correct": 1.0,
+      "refusal_correct": "4/4"
+    },
+    "Mitsubishi": {
+      "n": 22,
+      "hit_at_5": 1.0,
+      "mrr": 0.947,
+      "citation_page_correct": 0.909,
+      "refusal_correct": "7/7"
+    }
+  },
+  "isolation_violations": 0,
+  "questions": 83,
+  "details": [
+    {
+      "id": "fan-code-1",
+      "brand": "FANUC",
+      "question": "What does alarm 1001 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-2",
+      "brand": "FANUC",
+      "question": "What does alarm 1002 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-3",
+      "brand": "FANUC",
+      "question": "What does alarm 2001 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-4",
+      "brand": "FANUC",
+      "question": "What does alarm 2002 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-5",
+      "brand": "FANUC",
+      "question": "What does alarm 1003 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-6",
+      "brand": "FANUC",
+      "question": "What does alarm 1005 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-7",
+      "brand": "FANUC",
+      "question": "What does alarm 1006 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-8",
+      "brand": "FANUC",
+      "question": "What does alarm 1007 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-9",
+      "brand": "FANUC",
+      "question": "What does alarm 1008 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-10",
+      "brand": "FANUC",
+      "question": "What does alarm 1009 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-11",
+      "brand": "FANUC",
+      "question": "What does alarm 1010 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-12",
+      "brand": "FANUC",
+      "question": "What does alarm 1011 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-13",
+      "brand": "FANUC",
+      "question": "What does alarm 1012 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-14",
+      "brand": "FANUC",
+      "question": "What does alarm 1013 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-15",
+      "brand": "FANUC",
+      "question": "What does alarm 1014 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-16",
+      "brand": "FANUC",
+      "question": "What does alarm 1015 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-code-17",
+      "brand": "FANUC",
+      "question": "What does alarm 1016 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-1",
+      "brand": "Siemens",
+      "question": "What does alarm 2000 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        19,
+        577,
+        1185,
+        445,
+        1174
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-2",
+      "brand": "Siemens",
+      "question": "What does alarm 6585 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        71,
+        146,
+        1185,
+        577,
+        577
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-3",
+      "brand": "Siemens",
+      "question": "What does alarm 10913 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        122,
+        577,
+        351,
+        525,
+        1185
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-4",
+      "brand": "Siemens",
+      "question": "What does alarm 14070 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        175,
+        577,
+        577,
+        577,
+        1185
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-5",
+      "brand": "Siemens",
+      "question": "What does alarm 14762 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        228,
+        1185,
+        316,
+        577,
+        525
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-6",
+      "brand": "Siemens",
+      "question": "What does alarm 16761 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        274,
+        577,
+        328,
+        1185,
+        1158
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-7",
+      "brand": "Siemens",
+      "question": "What does alarm 17261 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        317,
+        577,
+        248,
+        248,
+        813
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-8",
+      "brand": "Siemens",
+      "question": "What does alarm 21702 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        364,
+        813,
+        577,
+        512,
+        1185
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-9",
+      "brand": "Siemens",
+      "question": "What does alarm 26291 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        420,
+        248,
+        577,
+        1185,
+        420
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-10",
+      "brand": "Siemens",
+      "question": "What does alarm 61172 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        457,
+        1185,
+        525,
+        577,
+        466
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-11",
+      "brand": "Siemens",
+      "question": "What does alarm 61329 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        493,
+        577,
+        445,
+        1185,
+        525
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-12",
+      "brand": "Siemens",
+      "question": "What does alarm 61572 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        521,
+        577,
+        525,
+        1185,
+        511
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-13",
+      "brand": "Siemens",
+      "question": "What does alarm 61942 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        560,
+        577,
+        525,
+        1185,
+        559
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-14",
+      "brand": "Siemens",
+      "question": "What does alarm 201110 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        601,
+        577,
+        525,
+        1185,
+        445
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-15",
+      "brand": "Siemens",
+      "question": "What does alarm 201715 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        709,
+        577,
+        351,
+        243,
+        724
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-code-16",
+      "brand": "Siemens",
+      "question": "What does alarm 206207 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        758,
+        577,
+        763,
+        757,
+        1185
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-title-17",
+      "brand": "Siemens",
+      "question": "Which alarm describes: Drive: Motor overcurrent?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        809,
+        791,
+        799,
+        772,
+        771
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-title-18",
+      "brand": "Siemens",
+      "question": "Which alarm describes: Cycle requested by the power unit module not supported?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        874,
+        859,
+        610,
+        242,
+        793
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-title-19",
+      "brand": "Siemens",
+      "question": "Which alarm describes: Encoder 1: Analog sensor channel B failed?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        953,
+        1038,
+        997,
+        945,
+        1037
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-title-20",
+      "brand": "Siemens",
+      "question": "Which alarm describes: Encoder 3: Amplitude error track R?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        1016,
+        930,
+        975,
+        1023,
+        1020
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-title-21",
+      "brand": "Siemens",
+      "question": "Which alarm describes: TM54F: Temperature alarm threshold exceeded?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        1080,
+        1079,
+        1083,
+        1096,
+        1094
+      ],
+      "rank": 1
+    },
+    {
+      "id": "sie-title-22",
+      "brand": "Siemens",
+      "question": "Which alarm describes: HF Damping Module: Telegram error?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        1134,
+        1138,
+        1136,
+        1140,
+        1141
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-1",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M01 0001 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        8,
+        38,
+        177,
+        39,
+        382
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-2",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M01 0029 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        9,
+        177,
+        27,
+        9,
+        38
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-3",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M01 0102 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        11,
+        38,
+        177,
+        9,
+        8
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-4",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M01 0120 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        12,
+        177,
+        38,
+        9,
+        21
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-5",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M01 0158 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        13,
+        38,
+        177,
+        8,
+        9
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-6",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M01 0280 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        15,
+        38,
+        14,
+        9,
+        8
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-7",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M01 1033 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        17,
+        25,
+        38,
+        27,
+        9
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-8",
+      "brand": "Mitsubishi",
+      "question": "What does alarm M91 0089 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        19,
+        38,
+        18,
+        19,
+        19
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-9",
+      "brand": "Mitsubishi",
+      "question": "What does alarm T01 0111 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        20,
+        21,
+        38,
+        20,
+        21
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-10",
+      "brand": "Mitsubishi",
+      "question": "What does alarm T02 0201 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        21,
+        22,
+        38,
+        21,
+        22
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-11",
+      "brand": "Mitsubishi",
+      "question": "What does alarm T04 0401 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        23,
+        21,
+        22,
+        177,
+        382
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-12",
+      "brand": "Mitsubishi",
+      "question": "What does alarm S01/S03/S04 0025 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        26,
+        25,
+        24,
+        38,
+        27
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-13",
+      "brand": "Mitsubishi",
+      "question": "What does alarm S01/S03/S04 0042 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        29,
+        25,
+        24,
+        27,
+        177
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-14",
+      "brand": "Mitsubishi",
+      "question": "What does alarm S01/S03/S04 0087 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        32,
+        25,
+        24,
+        27,
+        38
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-15",
+      "brand": "Mitsubishi",
+      "question": "What does alarm S05 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        34,
+        161,
+        38,
+        382,
+        22
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-code-16",
+      "brand": "Mitsubishi",
+      "question": "What does alarm Y06 0002 mean?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        39,
+        38,
+        39,
+        39,
+        49
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-title-17",
+      "brand": "Mitsubishi",
+      "question": "Which alarm describes: STO function operation illegal?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        42,
+        42,
+        161,
+        9,
+        416
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-title-18",
+      "brand": "Mitsubishi",
+      "question": "Which alarm describes: No hi-accu acc/dec t-const ext?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        43,
+        21,
+        22,
+        382,
+        22
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-title-19",
+      "brand": "Mitsubishi",
+      "question": "Which alarm describes: Socket close error(close)?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-title-20",
+      "brand": "Mitsubishi",
+      "question": "Which alarm describes: External link error  2?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        48,
+        49,
+        49,
+        49,
+        49
+      ],
+      "rank": 1
+    },
+    {
+      "id": "mit-title-21",
+      "brand": "Mitsubishi",
+      "question": "Which alarm describes: Aux ax PCB err (Drive circuit)  0011  (Axis No. 1 to 4)?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        24,
+        42,
+        56,
+        56,
+        56
+      ],
+      "rank": 3
+    },
+    {
+      "id": "mit-title-22",
+      "brand": "Mitsubishi",
+      "question": "Which alarm describes: Illegal axis address?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        351,
+        66,
+        343,
+        43,
+        343
+      ],
+      "rank": 2
+    },
+    {
+      "id": "fan-proc-1",
+      "brand": "FANUC",
+      "question": "How do I adjust the spindle orient position?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        35,
+        35,
+        12,
+        32,
+        33
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-proc-2",
+      "brand": "FANUC",
+      "question": "How do I clear an alarm on this machine?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        31,
+        31,
+        6,
+        6,
+        31
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-proc-3",
+      "brand": "FANUC",
+      "question": "How should the machine be levelled before use?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        11,
+        11,
+        9,
+        12,
+        6
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-proc-4",
+      "brand": "FANUC",
+      "question": "What are the safety rules before operating the ATC?",
+      "relevant": true,
+      "foreign_chunks": 0,
+      "top_pages": [
+        32,
+        32,
+        32,
+        5,
+        32
+      ],
+      "rank": 1
+    },
+    {
+      "id": "fan-refuse-1",
+      "brand": "FANUC",
+      "question": "What does alarm 9871 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "fan-refuse-2",
+      "brand": "FANUC",
+      "question": "What does alarm 65432 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "fan-refuse-3",
+      "brand": "FANUC",
+      "question": "What does alarm Q77 1234 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "fan-refuse-4",
+      "brand": "FANUC",
+      "question": "What does alarm 88123 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "sie-refuse-1",
+      "brand": "Siemens",
+      "question": "What does alarm 65432 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "sie-refuse-2",
+      "brand": "Siemens",
+      "question": "What does alarm Q77 1234 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "sie-refuse-3",
+      "brand": "Siemens",
+      "question": "What does alarm 88123 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "sie-refuse-4",
+      "brand": "Siemens",
+      "question": "What does alarm 7319 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "mit-refuse-1",
+      "brand": "Mitsubishi",
+      "question": "What does alarm 9871 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "mit-refuse-2",
+      "brand": "Mitsubishi",
+      "question": "What does alarm 65432 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "mit-refuse-3",
+      "brand": "Mitsubishi",
+      "question": "What does alarm Q77 1234 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "mit-refuse-4",
+      "brand": "Mitsubishi",
+      "question": "What does alarm 88123 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "fan-isolation-1",
+      "brand": "FANUC",
+      "question": "What does alarm 16692 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "fan-isolation-2",
+      "brand": "FANUC",
+      "question": "What does alarm 207515 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "fan-isolation-3",
+      "brand": "FANUC",
+      "question": "What does alarm 61057 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "mit-isolation-1",
+      "brand": "Mitsubishi",
+      "question": "What does alarm 16692 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "mit-isolation-2",
+      "brand": "Mitsubishi",
+      "question": "What does alarm 207515 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    },
+    {
+      "id": "mit-isolation-3",
+      "brand": "Mitsubishi",
+      "question": "What does alarm 61057 mean?",
+      "relevant": false,
+      "foreign_chunks": 0,
+      "top_pages": [],
+      "refusal_correct": true
+    }
+  ],
+  "source": "questions.json"
+}

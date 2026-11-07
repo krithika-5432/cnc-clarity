@@ -14,7 +14,7 @@ from cnc_clarity.models.enums import FaultStatus, Severity
 from cnc_clarity.repositories.history import FaultFilters, apply_filters
 
 
-def _scoped(f: FaultFilters):  # type: ignore[no-untyped-def]
+def _scoped(f: FaultFilters) -> Any:
     return apply_filters(select(FaultHistory.id).join(Machine, Machine.id == FaultHistory.machine_id), f).subquery()
 
 
@@ -113,7 +113,8 @@ def downtime(db: Session, f: FaultFilters, limit: int = 18) -> list[dict[str, An
 
 
 def export_csv(db: Session, f: FaultFilters, max_rows: int = 50000) -> str:
-    stmt = apply_filters(select(FaultHistory, Machine).join(Machine, Machine.id == FaultHistory.machine_id), f)
+    base: Any = select(FaultHistory, Machine).join(Machine, Machine.id == FaultHistory.machine_id)
+    stmt = apply_filters(base, f)
     stmt = stmt.order_by(FaultHistory.diagnosed_at).limit(max_rows)
     buf = io.StringIO()
     w = csv.writer(buf)

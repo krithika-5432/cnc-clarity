@@ -123,12 +123,12 @@ def manual_search(manual_id: uuid.UUID, q: str = Query(min_length=2, max_length=
     hits: list[dict[str, Any]] = []
     try:
         needle = q.lower()
-        for page in doc:
+        for page in (doc[i] for i in range(doc.page_count)):
             text = page.get_text("text")
             pos = text.lower().find(needle)
             if pos >= 0:
                 snippet = " ".join(text[max(0, pos - 80):pos + 120].split())
-                hits.append({"page_number": page.number + 1, "snippet": snippet})  # type: ignore[operator]
+                hits.append({"page_number": int(page.number or 0) + 1, "snippet": snippet})
                 if len(hits) >= 50:
                     break
     finally:

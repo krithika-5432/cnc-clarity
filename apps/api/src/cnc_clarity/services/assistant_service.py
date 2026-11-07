@@ -139,7 +139,8 @@ def _carry_alarm_code(db: Session, conv_id: uuid.UUID) -> str | None:
     last = db.scalar(select(Message).where(Message.conversation_id == conv_id, Message.role == MessageRole.assistant)
                      .order_by(Message.created_at.desc()).limit(1))
     if last and last.payload:
-        return last.payload.get("alarm_code")  # type: ignore[no-any-return]
+        code = last.payload.get("alarm_code")
+        return str(code) if code else None
     return None
 
 
@@ -176,7 +177,8 @@ def answer_stream(user_id: uuid.UUID, conv_id: uuid.UUID, question: str) -> Iter
     db = session_factory()()
     try:
         user = db.get(User, user_id)
-        assert user is not None
+        if user is None:
+            raise NotFound("User not found.")
         conv = get_conversation(db, user, conv_id)
         yield from _answer(db, conv, question)
     except Exception as exc:  # never leak internals into the stream
@@ -238,10 +240,13 @@ def _answer(db: Session, conv: Conversation, question: str) -> Iterator[str]:
                     yield _sse("stage", {"stage": "generating"})
                     provider = get_provider()
                     try:
-                        gen = grounded.generate(provider, task=question[:1000],
+                        # For combined questions the model only handles the manual part; history comes from SQL.
+                        task = (f"Explain what the manual says about alarm {code}: its meaning, causes and remedy."
+                                if route == "combined" and code else question[:1000])
+                        gen = grounded.generate(provider, task=task,
                                                 context={"Controller manufacturer": brand.value,
                                                          "Alarm code in context": code},
-                                                chunks=result.chunks)
+                                                chunks=[c for c in result.chunks if c.exact] or result.chunks)
                     except LLMUnavailable:
                         manual_block.update(status="llm_unavailable", message=LLM_UNAVAILABLE)
                     else:
@@ -284,11 +289,11 @@ def _answer(db: Session, conv: Conversation, question: str) -> Iterator[str]:
             yield _sse("stage", {"stage": "querying_history"})
             hist: dict[str, Any] | None = None
             if code:
-                h = alarm_history(db, brand.value, code, machine.id if machine else None)
-                hist = {"status": "answered", "kind": "alarm", "data": h,
-                        "summary": _history_text(h, machine.machine_code if machine else None),
+                ah = alarm_history(db, brand.value, code, machine.id if machine else None)
+                hist = {"status": "answered", "kind": "alarm", "data": ah,
+                        "summary": _history_text(ah, machine.machine_code if machine else None),
                         "source": "fault_history (PostgreSQL)"}
-                for r in h["recent_resolutions"]:
+                for r in ah["recent_resolutions"]:
                     sources.append(MessageSource(source_type="history", fault_id=uuid.UUID(r["incident_id"]),
                                                  details={"incident_number": r["incident_number"]}))
             elif machine:
@@ -303,8 +308,8 @@ def _answer(db: Session, conv: Conversation, question: str) -> Iterator[str]:
                         "summary": "Specify an alarm code or pin a machine to query fault history."}
             payload["history"] = hist
 
-        m = payload.get("manual")
-        h = payload.get("history")
+        m: dict[str, Any] | None = payload.get("manual")
+        h: dict[str, Any] | None = payload.get("history")
         if m and m.get("status") == "answered":
             answer_parts.append(m["answer"])
         elif m:

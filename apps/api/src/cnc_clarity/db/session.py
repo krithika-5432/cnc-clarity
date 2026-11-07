@@ -44,7 +44,8 @@ def reset_engine(url: str | None = None) -> None:
 
 def session_factory() -> sessionmaker[Session]:
     get_engine()
-    assert _SessionLocal is not None
+    if _SessionLocal is None:  # pragma: no cover - get_engine always sets it
+        raise RuntimeError("Session factory not initialised")
     return _SessionLocal
 
 
