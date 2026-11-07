@@ -19,3 +19,15 @@
   family "Aspekta" in `src/styles/globals.css`. The CSS token already lists Aspekta first.
 
 No AI-generated images are used anywhere.
+
+## Demo video
+
+`apps/web/public/videos/cnc-clarity-demo.mp4` (60 s, 1280x720, H.264, no audio) and its poster frame are
+screen recordings of this application, made by the project, showing synthetic demo data only. To regenerate
+against a running stack (API, web, Ollama, seeded data):
+
+    cd apps/web
+    node scripts/record-demo.mjs <raw-dir>          # needs E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD
+    python scripts/edit-demo.py <raw-dir> <ffmpeg>  # shortens the LLM wait, fits to 60 s
+
+The editing step shortens the wait for the local model to 1.5 s and speeds the rest up evenly (about 1.3x).
