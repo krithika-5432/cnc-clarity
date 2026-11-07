@@ -1,7 +1,7 @@
 # Security audit record
 
-Date: 2026-11-07. Environment: Windows 11, Python 3.12.16 (uv), Node 24.17, local PostgreSQL 16.2 + pgvector
-0.x (pgserver binaries), Ollama with `llama3.2:3b`. Redis, Docker, gitleaks, Trivy, Semgrep and OWASP ZAP were
+Date: 2026-11-07. Environment: Windows 11, Python 3.12.16 (uv), Node 24.17, local PostgreSQL 16.2 + pgvector 0.6.2
+(pgserver binaries), Ollama with `llama3.2:3b`. Redis, Docker, gitleaks, Trivy, Semgrep and OWASP ZAP were
 **not installed** in this environment.
 
 The 20 audit tasks from the specification are not built-in commands; each was performed manually as below.
