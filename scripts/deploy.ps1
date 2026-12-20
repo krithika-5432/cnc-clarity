@@ -2,7 +2,8 @@
 CNC Clarity Docker deployment (Windows PowerShell). Requires Docker Desktop and Python 3.
 
   .\scripts\deploy.ps1 up        build and start everything, then print the public URL
-  .\scripts\deploy.ps1 url       print the current public https://*.trycloudflare.com address
+  .\scripts\deploy.ps1 funnel    publish http://127.0.0.1:8080 at https://<machine>.<tailnet>.ts.net (once)
+  .\scripts\deploy.ps1 url       print the public address
   .\scripts\deploy.ps1 status    container status
   .\scripts\deploy.ps1 logs      follow logs (Ctrl+C to stop following)
   .\scripts\deploy.ps1 admin     create or reset an administrator account
@@ -25,6 +26,12 @@ switch ($Command) {
     "up" {
         python scripts/make_env.py
         Invoke-Compose @("up", "-d", "--build")
+        python scripts/tunnel_url.py
+    }
+    "funnel" {
+        $ts = "C:\Program Files\Tailscale\tailscale.exe"
+        if (-not (Test-Path $ts)) { $ts = "tailscale" }
+        & $ts funnel --bg 8080
         python scripts/tunnel_url.py
     }
     "url" { python scripts/tunnel_url.py }
