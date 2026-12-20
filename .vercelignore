@@ -1,0 +1,18 @@
+# Upload only what the Next.js frontend needs to build on Vercel (apps/web + the shared API types).
+# Secrets, databases, manuals, the backend and local build output never leave this computer.
+/*
+!/apps
+/apps/*
+!/apps/web
+!/packages
+!/package.json
+!/pnpm-lock.yaml
+!/pnpm-workspace.yaml
+
+**/node_modules
+**/.next
+**/.env*
+**/*.tsbuildinfo
+apps/web/test-results
+apps/web/playwright-report
+apps/web/e2e/.auth

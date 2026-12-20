@@ -45,3 +45,6 @@ apps/web/tsconfig.tsbuildinfo
 
 # Local AI coding-assistant settings
 .claude/
+
+# Vercel CLI project link (local only)
+.vercel
