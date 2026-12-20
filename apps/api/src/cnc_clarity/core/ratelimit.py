@@ -54,7 +54,10 @@ def peek(key: str) -> int:
     if client is not None:
         try:
             value = client.get(key)
-            return int(str(value)) if value else 0
+            if not value:
+                return 0
+            # redis-py returns bytes (b"3"); str(b"3") would be "b'3'" and int() of that fails.
+            return int(value.decode() if isinstance(value, bytes) else str(value))
         except redis.RedisError:
             pass
     with _lock:
