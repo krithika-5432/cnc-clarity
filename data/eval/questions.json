@@ -1,0 +1,888 @@
+{
+  "generated_from": "supplied PDFs (verified against raw page text)",
+  "questions": [
+    {
+      "id": "fan-code-1",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1001 mean?",
+      "alarm_code": "1001",
+      "expected_alarm_code": "1001",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "LOW WAY LUBE",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-2",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1002 mean?",
+      "alarm_code": "1002",
+      "expected_alarm_code": "1002",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "LOW AIR PRESSURE",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-3",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 2001 mean?",
+      "alarm_code": "2001",
+      "expected_alarm_code": "2001",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "ATC HOME REMOVE TOOL FROM SPINDLE",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-4",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 2002 mean?",
+      "alarm_code": "2002",
+      "expected_alarm_code": "2002",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "TOOL NUMBER [I220, D110] IS IN SPINDLE",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-5",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1003 mean?",
+      "alarm_code": "1003",
+      "expected_alarm_code": "1003",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "ERROR TOOL CODE NOT ALLOWED",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-6",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1005 mean?",
+      "alarm_code": "1005",
+      "expected_alarm_code": "1005",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "SPINDLE CHILLER ALARM",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-7",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1006 mean?",
+      "alarm_code": "1006",
+      "expected_alarm_code": "1006",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "HIGH PRESS. COOLANT FAULT",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-8",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1007 mean?",
+      "alarm_code": "1007",
+      "expected_alarm_code": "1007",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "GEARSHIFT FAULT",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-9",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1008 mean?",
+      "alarm_code": "1008",
+      "expected_alarm_code": "1008",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "OUT OF GEAR FAULT",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-10",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1009 mean?",
+      "alarm_code": "1009",
+      "expected_alarm_code": "1009",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "ATC ARM OUT OF POS 1010PROBE FAULT",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-11",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1010 mean?",
+      "alarm_code": "1010",
+      "expected_alarm_code": "1010",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "PROBE FAULT",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-12",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1011 mean?",
+      "alarm_code": "1011",
+      "expected_alarm_code": "1011",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "ATC CAR. MISCOUNT-DO M61! ! ! !",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-13",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1012 mean?",
+      "alarm_code": "1012",
+      "expected_alarm_code": "1012",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "ATC E-STOP ALARM-CHK TOOLS",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-14",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1013 mean?",
+      "alarm_code": "1013",
+      "expected_alarm_code": "1013",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "ATC ABORTED BY RESET-CHK TOOLS",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-15",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1014 mean?",
+      "alarm_code": "1014",
+      "expected_alarm_code": "1014",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "DOOR INTERLOCK OPEN",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-16",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1015 mean?",
+      "alarm_code": "1015",
+      "expected_alarm_code": "1015",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "PROBE BATTERY LOW",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-code-17",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 1016 mean?",
+      "alarm_code": "1016",
+      "expected_alarm_code": "1016",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "DOOR CLOSE OBSTRUCTION-TIMED OUT",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-1",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 2000 mean?",
+      "alarm_code": "2000",
+      "expected_alarm_code": "2000",
+      "expected_pages": [
+        19
+      ],
+      "expected_evidence": "PLC sign-of-life monitoring",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-2",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 6585 mean?",
+      "alarm_code": "6585",
+      "expected_alarm_code": "6585",
+      "expected_pages": [
+        71
+      ],
+      "expected_evidence": "NC external memory limit reached",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-3",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 10913 mean?",
+      "alarm_code": "10913",
+      "expected_alarm_code": "10913",
+      "expected_pages": [
+        122
+      ],
+      "expected_evidence": "[Channel %1: ] Block %2 negative feed profile is ignored",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-4",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 14070 mean?",
+      "alarm_code": "14070",
+      "expected_alarm_code": "14070",
+      "expected_pages": [
+        175
+      ],
+      "expected_evidence": "[Channel %1: ] Block %2 memory for variables not sufficient for subroutine call",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-5",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 14762 mean?",
+      "alarm_code": "14762",
+      "expected_alarm_code": "14762",
+      "expected_pages": [
+        228
+      ],
+      "expected_evidence": "[Channel %1: ] Block %2 too many PLC variables programmed",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-6",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 16761 mean?",
+      "alarm_code": "16761",
+      "expected_alarm_code": "16761",
+      "expected_pages": [
+        274
+      ],
+      "expected_evidence": "[Channel %1: ] Block %2 axis/spindle %3 not programmable in the channel",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-7",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 17261 mean?",
+      "alarm_code": "17261",
+      "expected_alarm_code": "17261",
+      "expected_pages": [
+        317
+      ],
+      "expected_evidence": "[TO unit %1: ]  Not all the values of %3 from magazine %2 can be displayed.",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-8",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 21702 mean?",
+      "alarm_code": "21702",
+      "expected_alarm_code": "21702",
+      "expected_pages": [
+        364
+      ],
+      "expected_evidence": "[Channel %1: ] Block %3 axis %2 measurement canceled",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-9",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 26291 mean?",
+      "alarm_code": "26291",
+      "expected_alarm_code": "26291",
+      "expected_pages": [
+        420
+      ],
+      "expected_evidence": "[Channel %1: ] Block %2: Maximum number of %3 protection area facets for internal protection",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-10",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 61172 mean?",
+      "alarm_code": "61172",
+      "expected_alarm_code": "61172",
+      "expected_pages": [
+        457
+      ],
+      "expected_evidence": "[Channel %1: ] Block %2: It is not permissible that spindle blocks are nested",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-11",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 61329 mean?",
+      "alarm_code": "61329",
+      "expected_alarm_code": "61329",
+      "expected_pages": [
+        493
+      ],
+      "expected_evidence": "[Channel %1: ] Block %2: Check rotary axis",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-12",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 61572 mean?",
+      "alarm_code": "61572",
+      "expected_alarm_code": "61572",
+      "expected_pages": [
+        521
+      ],
+      "expected_evidence": "%[[Channel %1: ] Block %2: %]Grinding wheel is not suitable for continue profiling",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-13",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 61942 mean?",
+      "alarm_code": "61942",
+      "expected_alarm_code": "61942",
+      "expected_pages": [
+        560
+      ],
+      "expected_evidence": "%[[Channel %1: ] Block %2: %]Helix violates contour",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-14",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 201110 mean?",
+      "alarm_code": "201110",
+      "expected_alarm_code": "201110",
+      "expected_pages": [
+        601
+      ],
+      "expected_evidence": "CU: More than one SINAMICS G on one Control Unit",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-15",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 201715 mean?",
+      "alarm_code": "201715",
+      "expected_alarm_code": "201715",
+      "expected_pages": [
+        709
+      ],
+      "expected_evidence": "SI Motion P1 (CU): Safely-Limited Position exceeded",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-code-16",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 206207 mean?",
+      "alarm_code": "206207",
+      "expected_alarm_code": "206207",
+      "expected_pages": [
+        758
+      ],
+      "expected_evidence": "Infeed: Line currents not symmetrical",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-title-17",
+      "controller_brand": "Siemens",
+      "question": "Which alarm describes: Drive: Motor overcurrent?",
+      "expected_pages": [
+        809
+      ],
+      "expected_evidence": "Drive: Motor overcurrent",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-title-18",
+      "controller_brand": "Siemens",
+      "question": "Which alarm describes: Cycle requested by the power unit module not supported?",
+      "expected_pages": [
+        874
+      ],
+      "expected_evidence": "Cycle requested by the power unit module not supported",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-title-19",
+      "controller_brand": "Siemens",
+      "question": "Which alarm describes: Encoder 1: Analog sensor channel B failed?",
+      "expected_pages": [
+        953
+      ],
+      "expected_evidence": "Encoder 1: Analog sensor channel B failed",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-title-20",
+      "controller_brand": "Siemens",
+      "question": "Which alarm describes: Encoder 3: Amplitude error track R?",
+      "expected_pages": [
+        1016
+      ],
+      "expected_evidence": "Encoder 3: Amplitude error track R",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-title-21",
+      "controller_brand": "Siemens",
+      "question": "Which alarm describes: TM54F: Temperature alarm threshold exceeded?",
+      "expected_pages": [
+        1080
+      ],
+      "expected_evidence": "TM54F: Temperature alarm threshold exceeded",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "sie-title-22",
+      "controller_brand": "Siemens",
+      "question": "Which alarm describes: HF Damping Module: Telegram error?",
+      "expected_pages": [
+        1134
+      ],
+      "expected_evidence": "HF Damping Module: Telegram error",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-1",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M01 0001 mean?",
+      "alarm_code": "M01 0001",
+      "expected_alarm_code": "M01 0001",
+      "expected_pages": [
+        8
+      ],
+      "expected_evidence": "Dog overrun",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-2",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M01 0029 mean?",
+      "alarm_code": "M01 0029",
+      "expected_alarm_code": "M01 0029",
+      "expected_pages": [
+        9
+      ],
+      "expected_evidence": "Hi-ac skip coord retrieval err",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-3",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M01 0102 mean?",
+      "alarm_code": "M01 0102",
+      "expected_alarm_code": "M01 0102",
+      "expected_pages": [
+        11
+      ],
+      "expected_evidence": "Cutting override zero",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-4",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M01 0120 mean?",
+      "alarm_code": "M01 0120",
+      "expected_alarm_code": "M01 0120",
+      "expected_pages": [
+        12
+      ],
+      "expected_evidence": "In synchronous correction mode",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-5",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M01 0158 mean?",
+      "alarm_code": "M01 0158",
+      "expected_alarm_code": "M01 0158",
+      "expected_pages": [
+        13
+      ],
+      "expected_evidence": "Dir cmnd mode restart invalid",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-6",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M01 0280 mean?",
+      "alarm_code": "M01 0280",
+      "expected_alarm_code": "M01 0280",
+      "expected_pages": [
+        15
+      ],
+      "expected_evidence": "APLC password mismatch",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-7",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M01 1033 mean?",
+      "alarm_code": "M01 1033",
+      "expected_alarm_code": "M01 1033",
+      "expected_pages": [
+        17
+      ],
+      "expected_evidence": "Sp-Sp polygon cut interlock",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-8",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm M91 0089 mean?",
+      "alarm_code": "M91 0089",
+      "expected_alarm_code": "M91 0089",
+      "expected_pages": [
+        19
+      ],
+      "expected_evidence": "INVALID MEASUR.",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-9",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm T01 0111 mean?",
+      "alarm_code": "T01 0111",
+      "expected_alarm_code": "T01 0111",
+      "expected_pages": [
+        20
+      ],
+      "expected_evidence": "Cycle start prohibit",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-10",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm T02 0201 mean?",
+      "alarm_code": "T02 0201",
+      "expected_alarm_code": "T02 0201",
+      "expected_pages": [
+        21
+      ],
+      "expected_evidence": "H/W stroke end axis exists",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-11",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm T04 0401 mean?",
+      "alarm_code": "T04 0401",
+      "expected_alarm_code": "T04 0401",
+      "expected_pages": [
+        23
+      ],
+      "expected_evidence": "Collation stop",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-12",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm S01/S03/S04 0025 mean?",
+      "alarm_code": "S01/S03/S04 0025",
+      "expected_alarm_code": "S01/S03/S04 0025",
+      "expected_pages": [
+        26
+      ],
+      "expected_evidence": "Absolute position data lost",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-13",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm S01/S03/S04 0042 mean?",
+      "alarm_code": "S01/S03/S04 0042",
+      "expected_alarm_code": "S01/S03/S04 0042",
+      "expected_pages": [
+        29
+      ],
+      "expected_evidence": "Feedback error 1",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-14",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm S01/S03/S04 0087 mean?",
+      "alarm_code": "S01/S03/S04 0087",
+      "expected_alarm_code": "S01/S03/S04 0087",
+      "expected_pages": [
+        32
+      ],
+      "expected_evidence": "Drive unit communication error",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-15",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm S05 mean?",
+      "alarm_code": "S05",
+      "expected_alarm_code": "S05",
+      "expected_pages": [
+        34
+      ],
+      "expected_evidence": "Safety function error:NR 0001  (Axis name)",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-code-16",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm Y06 0002 mean?",
+      "alarm_code": "Y06 0002",
+      "expected_alarm_code": "Y06 0002",
+      "expected_pages": [
+        39
+      ],
+      "expected_evidence": "mcp_no setting error",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-title-17",
+      "controller_brand": "Mitsubishi",
+      "question": "Which alarm describes: STO function operation illegal?",
+      "expected_pages": [
+        42
+      ],
+      "expected_evidence": "STO function operation illegal",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-title-18",
+      "controller_brand": "Mitsubishi",
+      "question": "Which alarm describes: No hi-accu acc/dec t-const ext?",
+      "expected_pages": [
+        43
+      ],
+      "expected_evidence": "No hi-accu acc/dec t-const ext",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-title-19",
+      "controller_brand": "Mitsubishi",
+      "question": "Which alarm describes: Socket close error(close)?",
+      "expected_pages": [
+        45
+      ],
+      "expected_evidence": "Socket close error(close)",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-title-20",
+      "controller_brand": "Mitsubishi",
+      "question": "Which alarm describes: External link error  2?",
+      "expected_pages": [
+        48
+      ],
+      "expected_evidence": "External link error  2",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-title-21",
+      "controller_brand": "Mitsubishi",
+      "question": "Which alarm describes: Aux ax PCB err (Drive circuit)  0011  (Axis No. 1 to 4)?",
+      "expected_pages": [
+        56
+      ],
+      "expected_evidence": "Aux ax PCB err (Drive circuit)  0011  (Axis No. 1 to 4)",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "mit-title-22",
+      "controller_brand": "Mitsubishi",
+      "question": "Which alarm describes: Illegal axis address?",
+      "expected_pages": [
+        66
+      ],
+      "expected_evidence": "Illegal axis address",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-proc-1",
+      "controller_brand": "FANUC",
+      "question": "How do I adjust the spindle orient position?",
+      "expected_pages": [
+        3,
+        35
+      ],
+      "expected_evidence": "Spindle Orient Adjustment",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-proc-2",
+      "controller_brand": "FANUC",
+      "question": "How do I clear an alarm on this machine?",
+      "expected_pages": [
+        31
+      ],
+      "expected_evidence": "Clearing an Alarm",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-proc-3",
+      "controller_brand": "FANUC",
+      "question": "How should the machine be levelled before use?",
+      "expected_pages": [
+        2,
+        11
+      ],
+      "expected_evidence": "Leveling the Machine",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-proc-4",
+      "controller_brand": "FANUC",
+      "question": "What are the safety rules before operating the ATC?",
+      "expected_pages": [
+        3,
+        32
+      ],
+      "expected_evidence": "Safety Rules",
+      "verified_on_pdf_page": true
+    },
+    {
+      "id": "fan-refuse-1",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 9871 mean?",
+      "alarm_code": "9871",
+      "expect_refusal": true
+    },
+    {
+      "id": "fan-refuse-2",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 65432 mean?",
+      "alarm_code": "65432",
+      "expect_refusal": true
+    },
+    {
+      "id": "fan-refuse-3",
+      "controller_brand": "FANUC",
+      "question": "What does alarm Q77 1234 mean?",
+      "alarm_code": "Q77 1234",
+      "expect_refusal": true
+    },
+    {
+      "id": "fan-refuse-4",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 88123 mean?",
+      "alarm_code": "88123",
+      "expect_refusal": true
+    },
+    {
+      "id": "sie-refuse-1",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 65432 mean?",
+      "alarm_code": "65432",
+      "expect_refusal": true
+    },
+    {
+      "id": "sie-refuse-2",
+      "controller_brand": "Siemens",
+      "question": "What does alarm Q77 1234 mean?",
+      "alarm_code": "Q77 1234",
+      "expect_refusal": true
+    },
+    {
+      "id": "sie-refuse-3",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 88123 mean?",
+      "alarm_code": "88123",
+      "expect_refusal": true
+    },
+    {
+      "id": "sie-refuse-4",
+      "controller_brand": "Siemens",
+      "question": "What does alarm 7319 mean?",
+      "alarm_code": "7319",
+      "expect_refusal": true
+    },
+    {
+      "id": "mit-refuse-1",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm 9871 mean?",
+      "alarm_code": "9871",
+      "expect_refusal": true
+    },
+    {
+      "id": "mit-refuse-2",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm 65432 mean?",
+      "alarm_code": "65432",
+      "expect_refusal": true
+    },
+    {
+      "id": "mit-refuse-3",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm Q77 1234 mean?",
+      "alarm_code": "Q77 1234",
+      "expect_refusal": true
+    },
+    {
+      "id": "mit-refuse-4",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm 88123 mean?",
+      "alarm_code": "88123",
+      "expect_refusal": true
+    },
+    {
+      "id": "fan-isolation-1",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 16692 mean?",
+      "alarm_code": "16692",
+      "expect_refusal": true,
+      "note": "code exists only in another manufacturer's manual"
+    },
+    {
+      "id": "fan-isolation-2",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 207515 mean?",
+      "alarm_code": "207515",
+      "expect_refusal": true,
+      "note": "code exists only in another manufacturer's manual"
+    },
+    {
+      "id": "fan-isolation-3",
+      "controller_brand": "FANUC",
+      "question": "What does alarm 61057 mean?",
+      "alarm_code": "61057",
+      "expect_refusal": true,
+      "note": "code exists only in another manufacturer's manual"
+    },
+    {
+      "id": "mit-isolation-1",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm 16692 mean?",
+      "alarm_code": "16692",
+      "expect_refusal": true,
+      "note": "code exists only in another manufacturer's manual"
+    },
+    {
+      "id": "mit-isolation-2",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm 207515 mean?",
+      "alarm_code": "207515",
+      "expect_refusal": true,
+      "note": "code exists only in another manufacturer's manual"
+    },
+    {
+      "id": "mit-isolation-3",
+      "controller_brand": "Mitsubishi",
+      "question": "What does alarm 61057 mean?",
+      "alarm_code": "61057",
+      "expect_refusal": true,
+      "note": "code exists only in another manufacturer's manual"
+    }
+  ]
+}

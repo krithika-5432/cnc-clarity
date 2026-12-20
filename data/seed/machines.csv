@@ -1,0 +1,19 @@
+machine_code,machine_name,machine_type,manufacturer,controller_brand,controller_model,controller_series,location,installation_date,status,operating_hours,is_synthetic
+FAN-VMC-01,VB-60 Vertical Mill 1,Vertical machining centre,Demo Builder A,FANUC,0i-MF Plus,0i-MF,Plant A - Bay 1,2019-03-11,active,30218,true
+FAN-VMC-02,VB-60 Vertical Mill 2,Vertical machining centre,Demo Builder A,FANUC,0i-MF Plus,0i-MF,Plant A - Bay 1,2019-03-18,active,30142,true
+FAN-VMC-03,VB-80 Vertical Mill 3,Vertical machining centre,Demo Builder A,FANUC,0i-MF Plus,0i-MF,Plant A - Bay 2,2020-07-02,active,25045,true
+FAN-VMC-04,VB-80 Vertical Mill 4,Vertical machining centre,Demo Builder A,FANUC,0i-MF Plus,0i-MF,Plant A - Bay 2,2021-01-20,active,22863,true
+FAN-VMC-05,VB-100 Vertical Mill 5,Vertical machining centre,Demo Builder A,FANUC,0i-MF Plus,0i-MF,Plant B - Line 1,2022-05-09,active,17744,true
+FAN-VMC-06,VB-100 Vertical Mill 6,Vertical machining centre,Demo Builder A,FANUC,0i-MF Plus,0i-MF,Plant B - Line 1,2023-02-14,active,14709,true
+SIE-HMC-01,Horizontal Centre 1,Horizontal machining centre,Demo Builder B,Siemens,SINUMERIK 828D,828D,Plant A - Bay 3,2018-09-03,active,32259,true
+SIE-HMC-02,Horizontal Centre 2,Horizontal machining centre,Demo Builder B,Siemens,SINUMERIK 828D,828D,Plant A - Bay 3,2018-09-10,active,32184,true
+SIE-LTH-01,Turning Centre 1,CNC lathe,Demo Builder C,Siemens,SINUMERIK 828D,828D,Plant A - Bay 4,2019-11-25,active,27421,true
+SIE-LTH-02,Turning Centre 2,CNC lathe,Demo Builder C,Siemens,SINUMERIK 828D,828D,Plant B - Line 2,2020-04-06,active,25984,true
+SIE-VMC-01,Vertical Centre S1,Vertical machining centre,Demo Builder B,Siemens,SINUMERIK 828D,828D,Plant B - Line 2,2021-08-16,active,20617,true
+SIE-VMC-02,Vertical Centre S2,Vertical machining centre,Demo Builder B,Siemens,SINUMERIK 828D,828D,Plant B - Line 3,2022-10-03,active,16156,true
+MIT-LTH-01,Lathe M1,CNC lathe,Demo Builder D,Mitsubishi,M70V Type A,M70V,Plant A - Bay 5,2017-06-12,active,37098,true
+MIT-LTH-02,Lathe M2,CNC lathe,Demo Builder D,Mitsubishi,M70V Type A,M70V,Plant A - Bay 5,2017-06-19,active,37022,true
+MIT-VMC-01,Vertical Mill M1,Vertical machining centre,Demo Builder E,Mitsubishi,M70V Type B,M70V,Plant B - Line 3,2019-02-25,active,30369,true
+MIT-VMC-02,Vertical Mill M2,Vertical machining centre,Demo Builder E,Mitsubishi,M70V Type B,M70V,Plant B - Line 3,2020-12-07,active,23338,true
+MIT-MTC-01,Mill-Turn M1,Mill-turn centre,Demo Builder D,Mitsubishi,M730VW,M700V,Plant B - Line 4,2021-03-29,active,22129,true
+MIT-MTC-02,Mill-Turn M2,Mill-turn centre,Demo Builder D,Mitsubishi,M730VW,M700V,Plant B - Line 4,2022-09-12,active,16383,true
