@@ -104,6 +104,20 @@ def test_cross_origin_post_rejected(client):
     assert r.status_code == 403
 
 
+def test_same_host_origin_accepted_behind_tunnel(client):
+    # A quick-tunnel hostname is not WEB_ORIGIN, but the browser's Origin matches the forwarded Host.
+    make_user("tunnel@plant.test", "viewer")
+    tunnel = {"host": "random-words.trycloudflare.com", "origin": "https://random-words.trycloudflare.com"}
+    r = client.post("/api/v1/auth/login", json={"email": "tunnel@plant.test", "password": "Correct-Horse-42x"},
+                    headers=tunnel)
+    assert r.status_code == 200
+    # The Origin host must match the Host exactly; a look-alike host is still rejected.
+    r = client.post("/api/v1/auth/login", json={"email": "tunnel@plant.test", "password": "Correct-Horse-42x"},
+                    headers={"host": "random-words.trycloudflare.com",
+                             "origin": "https://random-words.trycloudflare.com.evil.example"})
+    assert r.status_code == 403
+
+
 def test_logout_and_session_revocation(client):
     make_user("sess@plant.test", "viewer")
     headers = login(client, "sess@plant.test")

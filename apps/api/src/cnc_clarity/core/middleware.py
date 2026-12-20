@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hmac
+from urllib.parse import urlsplit
 
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request
@@ -60,7 +61,7 @@ class CSRFMiddleware(BaseHTTPMiddleware):
             settings = get_settings()
             origin = request.headers.get("origin")
             allowed = {settings.web_origin.rstrip("/"), settings.api_base_url.rstrip("/")}
-            if origin and origin.rstrip("/") not in allowed:
+            if origin and origin.rstrip("/") not in allowed and not _same_host(origin, request):
                 return _deny("Cross-origin request rejected.")
             if request.url.path not in CSRF_EXEMPT:
                 cookie = request.cookies.get(CSRF_COOKIE, "")
@@ -68,6 +69,16 @@ class CSRFMiddleware(BaseHTTPMiddleware):
                 if not cookie or not header or not hmac.compare_digest(cookie, header):
                     return _deny("CSRF token missing or invalid.")
         return await call_next(request)
+
+
+def _same_host(origin: str, request: Request) -> bool:
+    # Single-origin deployments (Caddy, or a Cloudflare quick tunnel whose hostname changes on every
+    # restart) serve the browser and the API from one host. A cross-site page cannot make the browser send
+    # an Origin whose host equals the Host header of the request, so this keeps the Origin check strict
+    # without pinning WEB_ORIGIN to one hostname. The double-submit token below is still required.
+    host = request.headers.get("host", "").strip().lower()
+    netloc = urlsplit(origin.strip()).netloc.lower()
+    return bool(host) and netloc == host
 
 
 def _deny(message: str) -> JSONResponse:
