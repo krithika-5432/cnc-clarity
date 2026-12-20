@@ -1,7 +1,6 @@
 {
   "name": "cnc-clarity",
   "private": true,
-  "license": "Apache-2.0",
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev:web": "pnpm --filter @cnc-clarity/web dev",
