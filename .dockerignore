@@ -1,0 +1,37 @@
+# Keep secrets, local state and host-built artefacts out of every image.
+# Secrets and local state
+.env
+.env.*
+!.env.example
+var/
+**/*.pem
+**/*.key
+
+# Manufacturer manuals and generated models are mounted at runtime, never baked into an image.
+data/manuals/
+models/
+
+# Host-built dependencies and build output (Windows/macOS binaries do not run in Linux containers)
+**/node_modules/
+**/.venv/
+**/.next/
+**/out/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.tsbuildinfo
+**/next-env.d.ts
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/e2e/.auth/
+
+# Repository and editor metadata
+.git/
+.github/
+.claude/
+.vscode/
+.idea/
+**/.DS_Store
+**/Thumbs.db
