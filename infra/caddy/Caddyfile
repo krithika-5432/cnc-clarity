@@ -1,13 +1,16 @@
 # Single origin: /api/* -> FastAPI, everything else -> Next.js.
-# Public HTTPS is terminated by the Cloudflare Tunnel (cloudflared -> caddy:8080), so Caddy serves plain HTTP
-# inside the Docker network. To serve a domain directly instead, replace ":8080" with it for automatic HTTPS.
+# Public HTTPS is terminated by the tunnel (Tailscale Funnel -> 127.0.0.1:8080, or cloudflared -> caddy:8080),
+# so Caddy serves plain HTTP. To serve a domain directly instead, replace ":8080" with it for automatic HTTPS.
 {
 	admin off
 	servers {
-		# cloudflared reaches Caddy from the private Docker network. Trust only private ranges, and take the
-		# visitor address from the header Cloudflare overwrites at its edge (clients cannot spoof it).
+		# Public traffic arrives through a tunnel on the private Docker network or the host's loopback
+		# (Tailscale Funnel, or cloudflared). Trust only private ranges. Cloudflare's Cf-Connecting-Ip is set at
+		# its edge; for X-Forwarded-For, strict mode reads right to left and takes the first untrusted address,
+		# which is the one the tunnel appended, so a client cannot spoof it by sending its own header.
 		trusted_proxies static private_ranges
-		client_ip_headers Cf-Connecting-Ip
+		trusted_proxies_strict
+		client_ip_headers Cf-Connecting-Ip X-Forwarded-For
 	}
 }
 
