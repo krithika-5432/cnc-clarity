@@ -154,3 +154,15 @@ def test_reset_token_not_logged(client, caplog):
 def test_unauthenticated_requests_rejected(client):
     assert client.get("/api/v1/history").status_code == 401
     assert client.get("/api/v1/admin/users").status_code == 401
+
+
+def test_create_admin_cli_strips_windows_line_ending(client, monkeypatch):
+    # Piping a password on Windows ends the line with CRLF; the stored password must not keep the "\r".
+    import io
+
+    from cnc_clarity.cli import main
+
+    monkeypatch.setattr("sys.stdin", io.StringIO("Windows-Pass-42x\r\n"))
+    assert main(["create-admin", "--email", "cli@plant.test", "--name", "CLI Admin", "--password-stdin"]) == 0
+    r = client.post("/api/v1/auth/login", json={"email": "cli@plant.test", "password": "Windows-Pass-42x"})
+    assert r.status_code == 200
