@@ -33,7 +33,10 @@ running.**
 
 - Windows 10/11 with WSL 2 and Docker Desktop, or Linux/macOS with Docker Engine + Compose v2.
   Docker Desktop: allow it at least 8 GB of memory (Settings > Resources).
-- About 15 GB of free disk (images about 5 GB, LLM about 2 GB, embedding model, database).
+- About 25 GB of free disk: images about 16 GB (the Ollama image alone is 8.6 GB), LLM 2 GB, embedding
+  model, database and build cache. `docker system df` shows usage; `docker builder prune` frees build cache.
+- In Docker Desktop keep "Start Docker Desktop when you sign in" enabled (Settings > General) so the site comes
+  back by itself after a reboot.
 - Python 3 on the host (only for the two helper scripts).
 
 ## First start
@@ -65,6 +68,12 @@ Manufacturer manuals are not in the repository (licensing). Copy your own PDFs i
 `data/manuals/fanuc`, `data/manuals/siemens`, `data/manuals/mitsubishi` before `ingest`, or upload them from
 **Manuals** in the app as an administrator.
 
+## Verified on Windows 11 (Docker Desktop 4.103, 16 GB RAM, CPU only)
+
+Build, migrations, model download, seed, forecast training (API and arq worker), ingestion of three manuals,
+login, every page and API endpoint, AI diagnosis (about 30 s per answer on CPU), assistant streaming, CSRF and
+Origin checks, persistence across `down`/`up`, and all of it again over the public `trycloudflare.com` URL.
+
 ## Day to day
 
 | Task | Command |
@@ -83,7 +92,11 @@ Manufacturer manuals are not in the repository (licensing). Copy your own PDFs i
   published, and only on the loopback interface. PostgreSQL, Redis, Ollama and the API are internal.
 - `APP_ENV=production`: the API refuses weak JWT secrets, development database passwords and insecure cookies,
   and hides the OpenAPI docs. Cookies are `Secure`, `HttpOnly`, `SameSite`.
-- Public self-registration is off (`ALLOW_SELF_REGISTRATION=false`); administrators invite users.
+- Public self-registration is off (`ALLOW_SELF_REGISTRATION=false`); administrators invite users from
+  Admin > Users. Visitors who open "Get Started" see a message asking for an invitation. To let anyone sign up
+  as a read-only viewer, set `ALLOW_SELF_REGISTRATION=true` in `.env.docker` and run
+  `docker compose --env-file .env.docker up -d api` (viewers can still run AI diagnoses on your CPU, rate limited
+  to 20 per minute each).
 - The Origin check accepts `WEB_ORIGIN` and the host the request arrived on (the tunnel hostname changes on
   every restart); state-changing requests still need the double-submit CSRF token.
 - Caddy takes the visitor address from `Cf-Connecting-Ip` (set by Cloudflare) so login rate limits apply per
