@@ -1,0 +1,18 @@
+title = "CNC Clarity gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Development-only placeholder values documented in .env.example and test fixtures"
+paths = [
+  '''apps/api/tests/.*''',
+  '''\.env\.example''',
+  '''pnpm-lock\.yaml''',
+  '''apps/api/uv\.lock''',
+]
+regexes = [
+  '''cnc_(app|owner|readonly)_dev''',
+  '''postgres_local_dev''',
+  '''CHANGE_ME_[A-Z]+''',
+]
