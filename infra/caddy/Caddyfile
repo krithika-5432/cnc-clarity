@@ -1,0 +1,38 @@
+# Single origin: /api/* -> FastAPI, everything else -> Next.js.
+# For production replace ":8080" with your domain to get automatic HTTPS, and set COOKIE_SECURE=true.
+{
+	admin off
+}
+
+:8080 {
+	encode {
+		gzip
+		zstd
+		# Never compress Server-Sent Events (it would buffer stage events).
+		match {
+			header Content-Type text/html*
+			header Content-Type text/css*
+			header Content-Type application/javascript*
+			header Content-Type application/json*
+			header Content-Type image/svg+xml*
+			# The hero GLB is uncompressed geometry (about 1.1 MB -> 0.3 MB with gzip).
+			header Content-Type model/gltf-binary*
+		}
+	}
+	@api path /api/*
+	handle @api {
+		reverse_proxy api:8000 {
+			flush_interval -1
+			transport http {
+				read_timeout 300s
+			}
+		}
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		-Server
+	}
+}
