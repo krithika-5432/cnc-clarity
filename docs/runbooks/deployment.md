@@ -124,6 +124,34 @@ Origin checks, persistence across `down`/`up`, and all of it again over the publ
 - Email goes to Mailpit, which does not deliver to real inboxes. Password-reset and invite links can be read
   at http://localhost:8025 on the host. Configure `SMTP_*` for real delivery.
 
+## Frontend on Vercel (always online, free)
+
+The Next.js frontend also runs on Vercel at **https://cnc-clarity.vercel.app**, so the website, 3D hero and demo
+video stay online when the host computer is off. Its Next.js rewrite forwards `/api/v1/*` to the Funnel address,
+so sign-in and all features work while the Docker stack is running; otherwise the app shows "The CNC Clarity API
+is not reachable".
+
+One-time setup (Vercel CLI, `npm i -g vercel`, from the repository root):
+
+```powershell
+vercel login
+vercel link --yes --project cnc-clarity
+vercel project update cnc-clarity --root-directory apps/web --framework nextjs --source-files-outside-root-directory --node-version 24.x
+vercel env add API_INTERNAL_URL production      # value: https://cnc-clarity.<tailnet>.ts.net
+vercel deploy --prod
+```
+
+Then allow the Vercel origin on the host: add `TRUSTED_ORIGINS=https://cnc-clarity.vercel.app` to `.env.docker`
+and run `docker compose --env-file .env.docker up -d api worker`.
+
+- `.vercelignore` uploads only `apps/web`, `packages/` and the workspace files: no `.env*`, database, manuals or
+  backend code leave the computer.
+- The rewrite target is fixed at build time: redeploy (`vercel deploy --prod`) after changing `API_INTERNAL_URL`.
+- Requests reach the API from Vercel's servers, so per-IP rate limits apply to Vercel's addresses rather than to
+  each visitor; per-account limits still apply.
+- Verified: all pages, sign-in, AI diagnosis (about 35 s), assistant, background jobs through Vercel; with the
+  host stopped, the public pages and video still load and sign-in shows the "not reachable" notice.
+
 ## Own domain (optional, the domain itself is not free)
 
 For an address like `cnc-clarity.com`, add the domain to a free Cloudflare account, create a named tunnel in Zero Trust > Networks > Tunnels pointing to
