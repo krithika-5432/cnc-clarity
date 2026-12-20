@@ -166,3 +166,14 @@ def test_create_admin_cli_strips_windows_line_ending(client, monkeypatch):
     assert main(["create-admin", "--email", "cli@plant.test", "--name", "CLI Admin", "--password-stdin"]) == 0
     r = client.post("/api/v1/auth/login", json={"email": "cli@plant.test", "password": "Windows-Pass-42x"})
     assert r.status_code == 200
+
+
+def test_trusted_origin_accepted(client, monkeypatch):
+    # The Vercel frontend proxies /api/v1 to this API, so the browser Origin is the Vercel domain.
+    monkeypatch.setattr(get_settings(), "trusted_origins", "https://cnc-clarity.vercel.app, https://other.example")
+    make_user("vercel@plant.test", "viewer")
+    body = {"email": "vercel@plant.test", "password": "Correct-Horse-42x"}
+    ok = client.post("/api/v1/auth/login", json=body, headers={"origin": "https://cnc-clarity.vercel.app"})
+    assert ok.status_code == 200
+    bad = client.post("/api/v1/auth/login", json=body, headers={"origin": "https://evil.vercel.app"})
+    assert bad.status_code == 403

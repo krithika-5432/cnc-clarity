@@ -60,8 +60,7 @@ class CSRFMiddleware(BaseHTTPMiddleware):
         if request.method in UNSAFE and request.url.path.startswith("/api/v1/"):
             settings = get_settings()
             origin = request.headers.get("origin")
-            allowed = {settings.web_origin.rstrip("/"), settings.api_base_url.rstrip("/")}
-            if origin and origin.rstrip("/") not in allowed and not _same_host(origin, request):
+            if origin and origin.rstrip("/") not in settings.allowed_origins and not _same_host(origin, request):
                 return _deny("Cross-origin request rejected.")
             if request.url.path not in CSRF_EXEMPT:
                 cookie = request.cookies.get(CSRF_COOKIE, "")
