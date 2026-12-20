@@ -1,0 +1,44 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+var/
+*.pem
+*.key
+
+# Manufacturer manuals are never committed (licensing); only the folder structure is.
+data/manuals/**/*.pdf
+data/manuals/**/*.PDF
+
+# Generated model artefacts and weights
+models/forecasting/*.json
+models/**/*.safetensors
+models/**/*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/e2e/.auth/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+apps/web/tsconfig.tsbuildinfo
