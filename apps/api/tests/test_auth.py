@@ -104,6 +104,20 @@ def test_cross_origin_post_rejected(client):
     assert r.status_code == 403
 
 
+def test_same_host_origin_accepted_behind_tunnel(client):
+    # A quick-tunnel hostname is not WEB_ORIGIN, but the browser's Origin matches the forwarded Host.
+    make_user("tunnel@plant.test", "viewer")
+    tunnel = {"host": "random-words.trycloudflare.com", "origin": "https://random-words.trycloudflare.com"}
+    r = client.post("/api/v1/auth/login", json={"email": "tunnel@plant.test", "password": "Correct-Horse-42x"},
+                    headers=tunnel)
+    assert r.status_code == 200
+    # The Origin host must match the Host exactly; a look-alike host is still rejected.
+    r = client.post("/api/v1/auth/login", json={"email": "tunnel@plant.test", "password": "Correct-Horse-42x"},
+                    headers={"host": "random-words.trycloudflare.com",
+                             "origin": "https://random-words.trycloudflare.com.evil.example"})
+    assert r.status_code == 403
+
+
 def test_logout_and_session_revocation(client):
     make_user("sess@plant.test", "viewer")
     headers = login(client, "sess@plant.test")
@@ -140,3 +154,26 @@ def test_reset_token_not_logged(client, caplog):
 def test_unauthenticated_requests_rejected(client):
     assert client.get("/api/v1/history").status_code == 401
     assert client.get("/api/v1/admin/users").status_code == 401
+
+
+def test_create_admin_cli_strips_windows_line_ending(client, monkeypatch):
+    # Piping a password on Windows ends the line with CRLF; the stored password must not keep the "\r".
+    import io
+
+    from cnc_clarity.cli import main
+
+    monkeypatch.setattr("sys.stdin", io.StringIO("Windows-Pass-42x\r\n"))
+    assert main(["create-admin", "--email", "cli@plant.test", "--name", "CLI Admin", "--password-stdin"]) == 0
+    r = client.post("/api/v1/auth/login", json={"email": "cli@plant.test", "password": "Windows-Pass-42x"})
+    assert r.status_code == 200
+
+
+def test_trusted_origin_accepted(client, monkeypatch):
+    # The Vercel frontend proxies /api/v1 to this API, so the browser Origin is the Vercel domain.
+    monkeypatch.setattr(get_settings(), "trusted_origins", "https://cnc-clarity.vercel.app, https://other.example")
+    make_user("vercel@plant.test", "viewer")
+    body = {"email": "vercel@plant.test", "password": "Correct-Horse-42x"}
+    ok = client.post("/api/v1/auth/login", json=body, headers={"origin": "https://cnc-clarity.vercel.app"})
+    assert ok.status_code == 200
+    bad = client.post("/api/v1/auth/login", json=body, headers={"origin": "https://evil.vercel.app"})
+    assert bad.status_code == 403
