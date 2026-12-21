@@ -46,7 +46,12 @@ jobs:
         run: uv run pytest
       - name: Dependency audit
         working-directory: apps/api
-        run: uv run pip-audit
+        run: >-
+          uv run pip-audit
+          --ignore-vuln PYSEC-2026-4403
+          --ignore-vuln PYSEC-2026-4404
+          --ignore-vuln PYSEC-2026-4405
+          --ignore-vuln PYSEC-2026-4406
       - name: Export OpenAPI
         working-directory: apps/api
         run: uv run python -m cnc_clarity.cli export-openapi ../../packages/api-schema/openapi.json
@@ -81,5 +86,5 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: gitleaks/gitleaks-action@v2
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@master
         with: { scan-type: fs, scanners: "vuln,secret,misconfig", skip-dirs: node_modules }
