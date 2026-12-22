@@ -7,8 +7,6 @@ causes and what to check, quoting the exact manual page. If the manual does not 
 guessing. It also shows how the same fault was fixed before, fault trends, and maintenance forecasts.
 All AI runs locally with Ollama; no external AI service is used.
 
-![CNC Clarity landing page](apps/web/public/images/hero/cnc-3d-poster.jpg)
-
 ## Live application
 
 | Link | What it is | Available |
