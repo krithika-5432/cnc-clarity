@@ -1,24 +1,32 @@
-# CNC Clarity local / single-host deployment.
-# Web and API share one origin through Caddy (A4). The database and Redis are internal only.
-#   cp .env.example .env   (set passwords and JWT_SECRET)
-#   docker compose up -d --build
-#   docker compose exec api cnc-clarity migrate && docker compose exec api cnc-clarity seed
-#   docker compose exec ollama ollama pull qwen2.5:7b-instruct
-#   docker compose exec api cnc-clarity ingest
+# CNC Clarity single-host deployment.
+#   Browser --HTTPS--> Tailscale Funnel (host) --> Caddy 127.0.0.1:8080 --> /api/* FastAPI, everything else Next.js
+# The database, Redis, Ollama and the API are reachable only inside the private Docker network.
+#
+#   python scripts/make_env.py            # writes .env with random secrets (once)
+#   docker compose up -d --build          # builds, migrates, pulls the LLM, starts everything
+#   tailscale funnel --bg 8080            # publishes https://cnc-clarity.<tailnet>.ts.net (once; it persists)
+#   docker compose exec api cnc-clarity create-admin
+#   docker compose exec api cnc-clarity seed       # optional synthetic demo data (clearly marked synthetic)
+#   docker compose exec api cnc-clarity ingest     # index the PDFs in ./data/manuals
+#   docker compose down                   # stop (data volumes are kept)
 name: cnc-clarity
 
 x-api-env: &api-env
-  APP_ENV: ${APP_ENV:-development}
+  APP_ENV: ${APP_ENV:-production}
   DATABASE_URL: postgresql+psycopg://cnc_app:${DB_APP_PASSWORD:?set DB_APP_PASSWORD}@db:5432/cnc_clarity
   MIGRATION_DATABASE_URL: postgresql+psycopg://cnc_owner:${DB_OWNER_PASSWORD:?set DB_OWNER_PASSWORD}@db:5432/cnc_clarity
   REDIS_URL: redis://redis:6379/0
-  JWT_SECRET: ${JWT_SECRET:-}
-  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+  COOKIE_SECURE: ${COOKIE_SECURE:-true}
   WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:8080}
   API_BASE_URL: ${WEB_ORIGIN:-http://localhost:8080}
+  TRUSTED_ORIGINS: ${TRUSTED_ORIGINS:-}
+  ALLOW_SELF_REGISTRATION: ${ALLOW_SELF_REGISTRATION:-false}
+  REGISTRATION_DEFAULT_ROLE: viewer
   LLM_PROVIDER: ollama
-  LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434}
-  LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b-instruct}
+  LLM_BASE_URL: http://ollama:11434
+  LLM_MODEL: ${LLM_MODEL:-llama3.2:3b}
+  LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-240}
   EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
   HF_HOME: /models
   MANUALS_DIR: /data/manuals
@@ -27,9 +35,14 @@ x-api-env: &api-env
   SMTP_HOST: mailpit
   SMTP_PORT: "1025"
 
+x-api-image: &api-image
+  image: cnc-clarity-api:local
+  pull_policy: never
+
 services:
   db:
     image: pgvector/pgvector:pg16
+    restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD}
@@ -40,13 +53,15 @@ services:
       - ./infra/postgres/init-roles.sql:/sql/init-roles.sql:ro
       - ./infra/postgres/docker-init.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cnc_clarity"]
       interval: 5s
-      retries: 20
+      retries: 30
     networks: [internal]
 
   redis:
     image: redis:7.4-alpine
+    restart: unless-stopped
+    # Rate-limit counters and the job queue are transient; nothing durable is kept in Redis.
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -54,20 +69,50 @@ services:
     networks: [internal]
 
   ollama:
-    image: ollama/ollama:0.12.6
+    image: ollama/ollama:0.40.25
+    restart: unless-stopped
     volumes:
       - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      retries: 30
     networks: [internal]
     # For NVIDIA GPUs uncomment:
     # deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: all, capabilities: [gpu] }] } } }
 
+  # One-shot: downloads the LLM into the ollama volume (skipped quickly when it is already present).
+  ollama-pull:
+    image: ollama/ollama:0.40.25
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${LLM_MODEL:-llama3.2:3b}"]
+    depends_on:
+      ollama: { condition: service_healthy }
+    restart: "no"
+    networks: [internal]
+
+  # Development mail catcher: password-reset and invite emails land here (UI on http://localhost:8025).
   mailpit:
     image: axllent/mailpit:v1.27
+    restart: unless-stopped
     ports: ["127.0.0.1:8025:8025"]
     networks: [internal]
 
-  api:
+  # One-shot: applies Alembic migrations with the schema-owner role before the API starts.
+  migrate:
+    <<: *api-image
     build: { context: ., dockerfile: infra/docker/api.Dockerfile }
+    command: ["cnc-clarity", "migrate"]
+    environment: *api-env
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+    networks: [internal]
+
+  api:
+    <<: *api-image
+    restart: unless-stopped
     environment: *api-env
     volumes:
       - ./data/manuals:/data/manuals
@@ -78,10 +123,12 @@ services:
     depends_on:
       db: { condition: service_healthy }
       redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
     networks: [internal]
 
   worker:
-    build: { context: ., dockerfile: infra/docker/api.Dockerfile }
+    <<: *api-image
+    restart: unless-stopped
     command: ["arq", "cnc_clarity.workers.arq_worker.WorkerSettings"]
     environment: *api-env
     volumes:
@@ -89,25 +136,48 @@ services:
       - forecast-models:/srv/models/forecasting
       - hf-models:/models
     depends_on:
-      db: { condition: service_healthy }
       redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      disable: true
     networks: [internal]
 
   web:
     build: { context: ., dockerfile: infra/docker/web.Dockerfile }
+    image: cnc-clarity-web:local
+    restart: unless-stopped
     environment:
       API_INTERNAL_URL: http://api:8000
-      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:8080}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 10s
+      retries: 30
     depends_on: [api]
     networks: [internal]
 
   caddy:
     image: caddy:2.10-alpine
+    restart: unless-stopped
     ports: ["127.0.0.1:8080:8080"]
     volumes:
       - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
-    depends_on: [web, api]
+    depends_on:
+      api: { condition: service_healthy }
+      web: { condition: service_healthy }
+    networks: [internal]
+
+  # Optional fallback for public HTTPS without any account: a Cloudflare "quick tunnel" with a random
+  # https://<words>.trycloudflare.com address that changes whenever the container is recreated.
+  # The default public address is Tailscale Funnel (https://cnc-clarity.<tailnet>.ts.net), run on the host;
+  # see docs/runbooks/deployment.md. Start this instead with: docker compose --profile cloudflare up -d
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: ["cloudflare"]
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--metrics", "0.0.0.0:2000", "--url", "http://caddy:8080"]
+    ports: ["127.0.0.1:2000:2000"]
+    depends_on: [caddy]
     networks: [internal]
 
 volumes:
