@@ -88,6 +88,26 @@ def test_rate_limit_with_redis_backend():
         set_client(None)
 
 
+def test_login_after_failed_attempt_with_redis_backend(client):
+    # Regression: peek() read the failure counter as bytes and crashed (HTTP 500) once Redis was in use.
+    import fakeredis
+
+    from cnc_clarity.core.redis_client import set_client
+    from tests.conftest import make_user
+
+    set_client(fakeredis.FakeRedis())
+    try:
+        make_user("redis-login@plant.test", "viewer")
+        bad = client.post("/api/v1/auth/login", json={"email": "redis-login@plant.test", "password": "wrong-pass-1"})
+        assert bad.status_code == 401
+        assert ratelimit.peek("login_fail:redis-login@plant.test") == 1
+        ok = client.post("/api/v1/auth/login", json={"email": "redis-login@plant.test",
+                                                      "password": "Correct-Horse-42x"})
+        assert ok.status_code == 200
+    finally:
+        set_client(None)
+
+
 def test_security_headers_present(client):
     r = client.get("/api/v1/health/live")
     assert r.headers["x-content-type-options"] == "nosniff"

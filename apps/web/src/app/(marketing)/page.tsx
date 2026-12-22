@@ -48,7 +48,7 @@ export default function LandingPage() {
   return (
     <>
       <Hero />
-      <div className="overflow-hidden border-y border-line bg-surface py-4" aria-label="Supported controller manufacturers">
+      <div className="mt-12 overflow-hidden border-y border-line bg-surface py-4 md:mt-16" aria-label="Supported controller manufacturers">
         <div className="marquee-track flex w-max gap-16 whitespace-nowrap font-mono-label text-muted">
           {Array.from({ length: 2 }).flatMap((_, k) =>
             ["FANUC", "Siemens SINUMERIK", "Mitsubishi Electric", "FANUC", "Siemens SINUMERIK", "Mitsubishi Electric"].map((b, i) => (
