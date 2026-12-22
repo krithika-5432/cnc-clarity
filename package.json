@@ -1,8 +1,12 @@
 {
   "name": "cnc-clarity",
   "private": true,
-  "license": "Apache-2.0",
   "packageManager": "pnpm@9.15.0",
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": "^7.1.1"
+    }
+  },
   "scripts": {
     "dev:web": "pnpm --filter @cnc-clarity/web dev",
     "build:web": "pnpm --filter @cnc-clarity/web build",
