@@ -37,6 +37,9 @@ class Settings(BaseSettings):
 
     web_origin: str = "http://localhost:3000"
     api_base_url: str = "http://localhost:8000"
+    # Extra browser origins allowed to make state-changing requests, comma separated, e.g. the Vercel frontend
+    # (https://cnc-clarity.vercel.app) that proxies /api/v1 to this API.
+    trusted_origins: str = ""
 
     allow_self_registration: bool = True
     registration_default_role: Literal["viewer", "operator"] = "viewer"
@@ -81,6 +84,11 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.app_env == "production"
+
+    @property
+    def allowed_origins(self) -> set[str]:
+        extra = {o.strip().rstrip("/") for o in self.trusted_origins.split(",") if o.strip()}
+        return {self.web_origin.rstrip("/"), self.api_base_url.rstrip("/"), *extra}
 
     @property
     def effective_migration_url(self) -> str:
