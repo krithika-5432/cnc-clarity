@@ -102,8 +102,8 @@ function Preferences() {
         <Field label="Default controller" htmlFor="pr-ctl"><Select id="pr-ctl" value={p.default_controller} onChange={(e) => setP({ ...p, default_controller: e.target.value })}><option value="">None</option>{BRANDS.map((b) => <option key={b}>{b}</option>)}</Select></Field>
         <Field label="Default machine" htmlFor="pr-m"><Select id="pr-m" value={p.default_machine_id} onChange={(e) => setP({ ...p, default_machine_id: e.target.value })}><option value="">None</option>{machines.data?.map((m) => <option key={m.id} value={m.id}>{m.machine_code}</option>)}</Select></Field>
         <fieldset className="space-y-2"><legend className="mb-1 text-sm">Notifications</legend>
-          <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" className="accent-[#e9511a]" checked={p.notify_critical} onChange={(e) => setP({ ...p, notify_critical: e.target.checked })} /> Critical incident alerts</label>
-          <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" className="accent-[#e9511a]" checked={p.notify_weekly_summary} onChange={(e) => setP({ ...p, notify_weekly_summary: e.target.checked })} /> Weekly summary</label>
+          <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" className="accent-[#c44d20]" checked={p.notify_critical} onChange={(e) => setP({ ...p, notify_critical: e.target.checked })} /> Critical incident alerts</label>
+          <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" className="accent-[#c44d20]" checked={p.notify_weekly_summary} onChange={(e) => setP({ ...p, notify_weekly_summary: e.target.checked })} /> Weekly summary</label>
           <p className="text-xs text-muted">Notification preferences are stored; email delivery of alerts is not implemented yet.</p>
         </fieldset>
         <div><Button type="submit" loading={save.isPending}>Save preferences</Button></div>
