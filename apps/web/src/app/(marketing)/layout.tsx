@@ -5,7 +5,6 @@ const NAV = [
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#manuals", label: "Manuals" },
   { href: "/#security", label: "Security" },
-  { href: "/docs", label: "Docs" },
 ];
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
@@ -31,7 +30,6 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p className="max-w-xl text-xs">FANUC, SINUMERIK and Mitsubishi Electric are trademarks of their respective owners. CNC Clarity is independent and not affiliated with or endorsed by them.</p>
-          <nav aria-label="Footer" className="flex gap-4"><Link href="/docs" className="hover:text-fg">Docs</Link><Link href="/login" className="hover:text-fg">Sign In</Link></nav>
         </div>
       </footer>
     </div>

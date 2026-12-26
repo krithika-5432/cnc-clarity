@@ -14,10 +14,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm --filter @cnc-clarity/web build
 
 FROM node:24-alpine
-RUN corepack enable && adduser -D -u 10001 web
+RUN adduser -D -u 10001 web
 WORKDIR /repo
 COPY --from=build --chown=web /repo /repo
+WORKDIR /repo/apps/web
 USER web
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 EXPOSE 3000
-CMD ["pnpm", "--filter", "@cnc-clarity/web", "start"]
+# Start Next.js directly: going through pnpm would make corepack download pnpm on every container start.
+# Bind explicitly to all interfaces (Docker sets HOSTNAME to the container id).
+CMD ["node", "node_modules/next/dist/bin/next", "start", "--hostname", "0.0.0.0", "--port", "3000"]

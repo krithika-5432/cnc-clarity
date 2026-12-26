@@ -2,33 +2,18 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { useQueryClient } from "@tanstack/react-query";
-import { FlaskConical, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Button, ErrorState, LoadingState } from "@/components/ui";
-import { useDataStatus, useMe, useSystemStatus } from "@/hooks/queries";
+import { useMe, useSystemStatus } from "@/hooks/queries";
 import { ApiError, sendJson } from "@/lib/api";
-import { fmtNumber } from "@/lib/utils";
 
 import { CommandPalette } from "./command-palette";
 import { breadcrumb } from "./nav";
 import { ReadinessIndicator } from "./readiness";
 import { Sidebar } from "./sidebar";
-
-export function DemoDataBanner() {
-  const d = useDataStatus();
-  if (!d.data || d.data.synthetic_records === 0) return null;
-  return (
-    <div role="note" className="flex items-center gap-2 border-b border-medium/40 bg-medium/10 px-6 py-2 text-xs text-medium">
-      <FlaskConical className="h-3.5 w-3.5" aria-hidden />
-      <span className="font-mono-label">Demo data</span>
-      <span className="text-fg/80">
-        {fmtNumber(d.data.synthetic_records)} synthetic fault records are present for testing. They are not real factory events.
-      </span>
-    </div>
-  );
-}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const me = useMe();
@@ -124,7 +109,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="hidden text-sm text-muted md:inline" aria-label="Signed in user">{me.data.full_name}</span>
           </div>
         </header>
-        <DemoDataBanner />
         <main id="main" className="flex-1 overflow-y-auto">
           <div className="mx-auto w-full max-w-[1440px] px-4 py-6 md:px-6">{children}</div>
         </main>

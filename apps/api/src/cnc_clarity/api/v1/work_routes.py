@@ -34,7 +34,7 @@ from cnc_clarity.workers.jobs import enqueue
 router = APIRouter()
 
 
-# ---------------------------------------------------------------- diagnose
+# diagnose
 class AnalyzeRequest(StrictModel):
     controller_brand: ControllerBrand
     alarm_code: str = Field(min_length=1, max_length=40, pattern=r"^[A-Za-z0-9 ._/\-]+$")
@@ -80,7 +80,7 @@ def save(diagnosis_id: uuid.UUID, body: SaveOutcomeRequest, request: Request, db
     return IncidentDetail.model_validate(fault)
 
 
-# ---------------------------------------------------------------- assistant
+# assistant
 class ConversationCreate(StrictModel):
     title: str | None = Field(default=None, max_length=200)
     machine_id: uuid.UUID | None = None
@@ -170,7 +170,7 @@ def message_feedback(message_id: uuid.UUID, body: FeedbackCreate, db: Session = 
     return {"message": "Feedback recorded."}
 
 
-# ---------------------------------------------------------------- history
+# history
 def history_filters(
     q: str | None = Query(default=None, max_length=100), machine_id: uuid.UUID | None = None,
     controller_brand: ControllerBrand | None = None, series: str | None = Query(default=None, max_length=80),
@@ -241,7 +241,7 @@ async def import_confirm(request: Request, file: UploadFile = File(...),
     return history_service.confirm_import(db, await _read_csv(file), checksum, current.user, client_ip(request))
 
 
-# ---------------------------------------------------------------- insights
+# insights
 @router.get("/insights/summary", tags=["insights"])
 def insights_summary(f: FaultFilters = Depends(history_filters), db: Session = Depends(get_db),
                      _: CurrentUser = Depends(require("insights:read"))) -> dict[str, Any]:
@@ -300,7 +300,7 @@ def insights_export(f: FaultFilters = Depends(history_filters), db: Session = De
                     headers={"Content-Disposition": 'attachment; filename="cnc-clarity-faults.csv"'})
 
 
-# ---------------------------------------------------------------- forecasting
+# forecasting
 @router.get("/forecasting", tags=["forecasting"])
 def forecast(level: Literal["plant", "controller", "machine"] = "plant", value: str | None = Query(default=None, max_length=80),
              granularity: Literal["monthly", "weekly"] = "monthly", date_from: date | None = None,

@@ -127,7 +127,7 @@ def delete_machine(machine_id: uuid.UUID, request: Request, db: Session = Depend
     return Message(message="Machine deleted.")
 
 
-# ---------------------------------------------------------------- home
+# home
 @router.get("/home", tags=["home"])
 def home(db: Session = Depends(get_db), current: CurrentUser = Depends(get_current_user)) -> dict[str, Any]:
     attention = db.scalars(
@@ -151,7 +151,7 @@ def home(db: Session = Depends(get_db), current: CurrentUser = Depends(get_curre
     }
 
 
-# ---------------------------------------------------------------- command palette search
+# command palette search
 @router.get("/search", tags=["home"])
 def search(q: str = Query(min_length=1, max_length=60), db: Session = Depends(get_db),
            _: CurrentUser = Depends(get_current_user)) -> dict[str, Any]:

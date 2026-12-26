@@ -22,6 +22,8 @@ dependencies = [
     "httpx>=0.27",
     "pymupdf>=1.24",
     "sentence-transformers>=3.0",
+    # Declared directly so the Linux CPU-only source below applies (sources only affect direct dependencies).
+    "torch>=2.4",
     "langchain-text-splitters>=0.3",
     "statsmodels>=0.14",
     "scikit-learn>=1.5",
@@ -39,6 +41,16 @@ dev = [
     "pgserver>=0.1.4",
     "fakeredis>=2.24",
 ]
+
+# Linux (the Docker image) installs the CPU-only PyTorch build: embeddings run on CPU, and the default
+# PyPI wheel would add several gigabytes of unused CUDA libraries to the image.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [project.scripts]
 cnc-clarity = "cnc_clarity.cli:main"

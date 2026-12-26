@@ -58,7 +58,7 @@ function LoginInner() {
         </Field>
         <div className="flex items-center justify-between text-sm">
           <label className="flex items-center gap-2 text-muted">
-            <input type="checkbox" className="h-4 w-4 accent-[#e9511a]" {...form.register("remember")} /> Remember me
+            <input type="checkbox" className="h-4 w-4 accent-[#c44d20]" {...form.register("remember")} /> Remember me
           </label>
           <Link href="/forgot-password" className="text-accent hover:underline">Forgot password?</Link>
         </div>

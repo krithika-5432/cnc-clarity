@@ -50,7 +50,7 @@ def _manual_path(m: Manual) -> Path:
     return path
 
 
-# ---------------------------------------------------------------- manuals
+# manuals
 @router.get("/manuals", tags=["manuals"])
 def manuals(db: Session = Depends(get_db), _: CurrentUser = Depends(require("manuals:read"))) -> list[dict[str, Any]]:
     return [_manual_out(m) for m in db.scalars(select(Manual).order_by(Manual.controller_brand, Manual.created_at))]
@@ -183,7 +183,7 @@ async def upload_manual(request: Request, controller_brand: ControllerBrand = Fo
     return {"manual": _manual_out(manual_row), "job_id": str(job.id), "execution": how}
 
 
-# ---------------------------------------------------------------- ingestion
+# ingestion
 def _job_out(j: IngestionJob) -> dict[str, Any]:
     return {"id": str(j.id), "manual_id": str(j.manual_id) if j.manual_id else None,
             "manual_name": j.manual.document_name if j.manual else None,
@@ -248,7 +248,7 @@ def retry(job_id: uuid.UUID, request: Request, db: Session = Depends(get_db),
     return {"job_id": str(job.id), "execution": enqueue("ingestion", str(job.id))}
 
 
-# ---------------------------------------------------------------- admin
+# admin
 class InviteRequest(StrictModel):
     full_name: str = Field(min_length=2, max_length=200)
     email: EmailStr
