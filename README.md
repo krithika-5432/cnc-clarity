@@ -31,7 +31,7 @@ All AI runs locally with Ollama; no external AI service is used.
 - **Manuals:** FANUC, Siemens SINUMERIK and Mitsubishi Electric; each manufacturer kept separate
 - **Admin:** users and roles, manual ingestion, audit log, system status
 
-## Screenshots
+## App preview
 
 **Diagnose:** explanation, causes and checks with manual page citations
 
